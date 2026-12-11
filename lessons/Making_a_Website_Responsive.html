@@ -1,64 +1,3437 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Making a Website Responsive | DevLibrary</title><link rel="stylesheet" href="../assets/css/style.css"><script src="../assets/js/app.js" defer></script></head><body id="top">
-<header class="site-header">
-    <nav class="navbar section-shell" aria-label="Main navigation">
-        <a class="brand" href="../index.html">
-            <span class="brand-mark">D</span>
-            <span>
-                Dev<span class="brand-accent">Library</span>
-                <small>PERSONAL KNOWLEDGE BASE</small>
-            </span>
-        </a>
 
-        <button class="menu-toggle" type="button"
-                aria-label="Toggle navigation" aria-expanded="false">
-            <span></span>
-            <span></span>
-            <span></span>
-        </button>
+<!DOCTYPE html>
+<html lang="en">
 
-        <div class="nav-links">
-            <a href="../index.html">Home</a>
-            <a href="../index.html#learning-path">Learning Path</a>
-            <a href="../lessons/Fundamentals_of_HTML.html">HTML</a>
-            <a href="../lessons/Fundamentals_of_CSS.html">CSS</a>
-            <a class="nav-cta" href="../index.html#learning-path">All Chapters ↗</a>
-        </div>
-    </nav>
-</header><main><header class="lesson-hero"><div class="section-shell"><p class="breadcrumb"><a href="../index.html">Home</a> / Learning Path / Making a Website Responsive</p><p class="eyebrow">CHAPTER 07 · RESPONSIVE DESIGN</p><h1>Making a Website Responsive</h1><p>Make layouts adapt to different viewport sizes using flexible dimensions, media queries, and mobile-first design.</p></div></header>
-<div class="section-shell lesson-layout"><article class="lesson-content"><section class="lesson-section reveal" id="responsive"><h2>Responsive web design</h2><p>Responsive design membuat layout beradaptasi terhadap lebar viewport sehingga konten tetap mudah dibaca dan digunakan.</p></section><section class="lesson-section reveal" id="viewport"><div class="code-block"><button class="code-copy" type="button">Copy code</button><pre><code>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-.container {
-  width: min(100% - 2rem, 1100px);
-  margin-inline: auto;
+    <meta
+        name="description"
+        content="Complete responsive web design documentation covering CSS Grid, Flexbox, responsive layouts, media queries, and debugging."
+    >
+
+    <title>Making a Website Responsive | DevLibrary</title>
+
+    <link rel="stylesheet" href="../assets/css/style.css">
+
+    <script src="../assets/js/app.js" defer></script>
+</head>
+
+<body id="top">
+
+    <!-- HEADER -->
+
+    <header class="site-header">
+
+        <nav class="navbar section-shell" aria-label="Main navigation">
+
+            <a class="brand" href="../index.html">
+
+                <span class="brand-mark">D</span>
+
+                <span>
+                    Dev<span class="brand-accent">Library</span>
+                    <small>PERSONAL KNOWLEDGE BASE</small>
+                </span>
+
+            </a>
+
+            <button
+                class="menu-toggle"
+                type="button"
+                aria-label="Toggle navigation"
+                aria-expanded="false"
+            >
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <div class="nav-links">
+
+                <a href="../index.html">Home</a>
+
+                <a href="../index.html#learning-path">
+                    Learning Path
+                </a>
+
+                <a href="Fundamentals_of_HTML.html">HTML</a>
+
+                <a href="Fundamentals_of_CSS.html">CSS</a>
+
+                <a
+                    class="nav-cta"
+                    href="../index.html#learning-path"
+                >
+                    All Chapters ↗
+                </a>
+
+            </div>
+
+        </nav>
+
+    </header>
+
+
+    <main>
+
+        <!-- LESSON HERO -->
+
+        <header class="lesson-hero">
+
+            <div class="section-shell">
+
+                <p class="breadcrumb">
+                    <a href="../index.html">Home</a>
+                    /
+                    <a href="../index.html#learning-path">
+                        Learning Path
+                    </a>
+                    /
+                    Making a Website Responsive
+                </p>
+
+                <p class="eyebrow">
+                    CHAPTER 07 · RESPONSIVE WEB DESIGN
+                </p>
+
+                <h1>Making a Website Responsive</h1>
+
+                <p>
+                    Learn how to build flexible and adaptive
+                    websites using responsive grids, Flexbox,
+                    CSS Grid, media queries, and modern layout
+                    techniques.
+                </p>
+
+            </div>
+
+        </header>
+
+
+        <div class="section-shell lesson-layout">
+
+            <article class="lesson-content">
+
+
+                <!-- =================================
+                     01. INTRODUCTION
+                ================================== -->
+
+                <section
+                    class="lesson-section reveal"
+                    id="introduction"
+                >
+
+                    <p class="eyebrow">LESSON 01</p>
+
+                    <h2>
+                        Introduction: Making a Website Responsive
+                    </h2>
+
+                    <p>
+                        Pada awal pembelajaran HTML dan CSS,
+                        kita biasanya membuat website dengan
+                        ukuran dan layout tertentu.
+
+                        Namun, website tidak hanya dibuka
+                        melalui komputer. Pengguna juga
+                        mengaksesnya melalui tablet,
+                        smartphone, laptop, dan berbagai
+                        ukuran layar lainnya.
+                    </p>
+
+                    <p>
+                        Di sinilah konsep
+                        <strong>Responsive Web Design</strong>
+                        menjadi sangat penting.
+                    </p>
+
+
+                    <h3>What is Responsive Web Design?</h3>
+
+                    <p>
+                        Responsive Web Design (RWD) adalah
+                        pendekatan pengembangan website yang
+                        memungkinkan layout, gambar, teks,
+                        dan komponen menyesuaikan ukuran
+                        viewport pengguna.
+                    </p>
+
+                    <p>
+                        Tujuannya adalah memastikan website
+                        tetap mudah dibaca, digunakan,
+                        dan dinavigasikan pada berbagai
+                        perangkat.
+                    </p>
+
+
+                    <h3>Why is Responsive Design Important?</h3>
+
+                    <ul>
+
+                        <li>
+                            <strong>Accessibility:</strong>
+                            Website dapat digunakan melalui
+                            berbagai perangkat.
+                        </li>
+
+                        <li>
+                            <strong>User Experience:</strong>
+                            Pengguna mendapatkan pengalaman
+                            yang nyaman.
+                        </li>
+
+                        <li>
+                            <strong>Maintainability:</strong>
+                            Satu website dapat menyesuaikan
+                            berbagai ukuran layar.
+                        </li>
+
+                        <li>
+                            <strong>Consistency:</strong>
+                            Tampilan website tetap terorganisasi
+                            meskipun ukuran layar berubah.
+                        </li>
+
+                    </ul>
+
+
+                    <h3>Desktop vs Tablet vs Mobile</h3>
+
+                    <div class="lesson-table-wrap">
+
+                        <table class="lesson-table">
+
+                            <thead>
+                                <tr>
+                                    <th>Device</th>
+                                    <th>Typical Layout</th>
+                                    <th>Consideration</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+
+                                <tr>
+                                    <td>Desktop</td>
+                                    <td>Multiple columns</td>
+                                    <td>
+                                        Ruang layar lebih luas.
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td>Tablet</td>
+                                    <td>Two columns</td>
+                                    <td>
+                                        Layout perlu lebih fleksibel.
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td>Mobile</td>
+                                    <td>Single column</td>
+                                    <td>
+                                        Prioritaskan konten dan
+                                        navigasi sederhana.
+                                    </td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+
+                    <h3>Example: Non-responsive Website</h3>
+
+                    <p>
+                        Bayangkan sebuah website menggunakan
+                        lebar tetap sebesar 1200px.
+                    </p>
+
+                    <div class="code-block">
+
+                        <pre><code>.container {
+    width: 1200px;
+    margin: auto;
+}</code></pre>
+
+                    </div>
+
+                    <p>
+                        Pada layar komputer, layout mungkin
+                        terlihat normal. Namun, pada smartphone
+                        yang memiliki viewport jauh lebih kecil,
+                        website berpotensi mengalami
+                        horizontal scrolling.
+                    </p>
+
+
+                    <h3>After: Responsive Container</h3>
+
+                    <div class="code-block">
+
+                        <pre><code>.container {
+    width: min(100% - 32px, 1200px);
+    margin-inline: auto;
+}</code></pre>
+
+                    </div>
+
+                    <p>
+                        Sekarang lebar container dapat
+                        menyesuaikan layar, tetapi tetap
+                        memiliki batas maksimal.
+                    </p>
+
+
+                    <h3>Core Concepts of Responsive Design</h3>
+
+                    <div class="lesson-table-wrap">
+
+                        <table class="lesson-table">
+
+                            <thead>
+                                <tr>
+                                    <th>Concept</th>
+                                    <th>Explanation</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+
+                                <tr>
+                                    <td>Viewport</td>
+                                    <td>
+                                        Area halaman website yang
+                                        terlihat di browser.
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td>Fluid Layout</td>
+                                    <td>
+                                        Layout menggunakan ukuran
+                                        yang fleksibel.
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td>Media Query</td>
+                                    <td>
+                                        CSS rules berdasarkan
+                                        kondisi tertentu.
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td>Breakpoint</td>
+                                    <td>
+                                        Titik perubahan layout.
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td>Mobile-first</td>
+                                    <td>
+                                        Memulai desain dari
+                                        layar kecil.
+                                    </td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                    <div class="info-box">
+
+                        <strong>Remember:</strong>
+
+                        Responsive design bukan sekadar
+                        mengecilkan ukuran website.
+                        Kita harus memastikan seluruh layout
+                        tetap berfungsi dan mudah digunakan
+                        pada berbagai perangkat.
+
+                    </div>
+
+                </section>
+
+
+                <!-- =================================
+                     02. RESPONSIVE GRIDS AND SPACING
+                ================================== -->
+
+                <section
+                    class="lesson-section reveal"
+                    id="grids-spacing"
+                >
+
+                    <p class="eyebrow">LESSON 02</p>
+
+                    <h2>
+                        Learn Responsive Design: Grids and Spacing
+                    </h2>
+
+                    <p>
+                        Grid dan spacing merupakan dua
+                        komponen penting dalam membangun
+                        layout website yang responsif.
+                    </p>
+
+                    <p>
+                        Grid membantu mengatur posisi elemen
+                        dalam baris dan kolom, sedangkan
+                        spacing mengatur jarak antar elemen.
+                    </p>
+
+
+                    <h3>1. Fixed Layout vs Fluid Layout</h3>
+
+                    <p>
+                        Fixed layout menggunakan ukuran
+                        yang relatif tetap. Fluid layout
+                        menggunakan ukuran yang dapat
+                        berubah mengikuti ukuran container
+                        atau viewport.
+                    </p>
+
+
+                    <h4>Before: Fixed Width</h4>
+
+                    <div class="code-block">
+
+                        <pre><code>.content {
+    width: 1000px;
+}</code></pre>
+
+                    </div>
+
+                    <p>
+                        Masalahnya adalah container tidak
+                        dapat menyesuaikan layar yang lebih
+                        kecil dari 1000px.
+                    </p>
+
+
+                    <h4>After: Fluid Width</h4>
+
+                    <div class="code-block">
+
+                        <pre><code>.content {
+    width: 100%;
+    max-width: 1000px;
+    margin-inline: auto;
+}</code></pre>
+
+                    </div>
+
+                    <p>
+                        Container sekarang dapat mengecil
+                        mengikuti layar, tetapi tidak akan
+                        melebihi 1000px.
+                    </p>
+
+
+                    <h3>2. CSS Percentage (%)</h3>
+
+                    <p>
+                        Persentase dapat digunakan untuk
+                        menentukan ukuran relatif terhadap
+                        containing block.
+                    </p>
+
+                    <div class="code-block">
+
+                        <pre><code>.parent {
+    width: 100%;
 }
-img { max-width: 100%; height: auto; }</code></pre></div><p>Gunakan ukuran fleksibel dan hindari konten melebar melebihi viewport.</p></section><section class="lesson-section reveal" id="media"><div class="code-block"><button class="code-copy" type="button">Copy code</button><pre><code>.cards { display: grid; grid-template-columns: repeat(3, 1fr); }
-@media (max-width: 800px) {
-  .cards { grid-template-columns: repeat(2, 1fr); }
+
+.child {
+    width: 50%;
+}</code></pre>
+
+                    </div>
+
+                    <p>
+                        Jika parent memiliki lebar 1000px,
+                        child dengan lebar 50% akan memiliki
+                        lebar 500px.
+                    </p>
+
+
+                    <h3>3. CSS Relative Units</h3>
+
+                    <p>
+                        Relative units memungkinkan ukuran
+                        elemen menyesuaikan konteks tertentu.
+                    </p>
+
+                    <div class="lesson-table-wrap">
+
+                        <table class="lesson-table">
+
+                            <thead>
+                                <tr>
+                                    <th>Unit</th>
+                                    <th>Meaning</th>
+                                    <th>Usage</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+
+                                <tr>
+                                    <td>%</td>
+                                    <td>Percentage</td>
+                                    <td>Relative dimensions</td>
+                                </tr>
+
+                                <tr>
+                                    <td>em</td>
+                                    <td>
+                                        Relative to the element's
+                                        inherited font size.
+                                    </td>
+                                    <td>Typography and spacing</td>
+                                </tr>
+
+                                <tr>
+                                    <td>rem</td>
+                                    <td>
+                                        Relative to root font size.
+                                    </td>
+                                    <td>Consistent sizing</td>
+                                </tr>
+
+                                <tr>
+                                    <td>vw</td>
+                                    <td>Viewport width</td>
+                                    <td>Fluid width</td>
+                                </tr>
+
+                                <tr>
+                                    <td>vh</td>
+                                    <td>Viewport height</td>
+                                    <td>Viewport-based height</td>
+                                </tr>
+
+                                <tr>
+                                    <td>fr</td>
+                                    <td>Fractional unit</td>
+                                    <td>CSS Grid tracks</td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+
+                    <h3>4. The CSS min(), max(), and clamp()</h3>
+
+                    <p>
+                        CSS menyediakan fungsi matematika
+                        yang membantu membuat ukuran lebih
+                        fleksibel.
+                    </p>
+
+
+                    <h4>min()</h4>
+
+                    <p>
+                        Memilih nilai terkecil dari beberapa
+                        nilai yang diberikan.
+                    </p>
+
+                    <div class="code-block">
+
+                        <pre><code>.container {
+    width: min(90%, 1200px);
+}</code></pre>
+
+                    </div>
+
+
+                    <h4>max()</h4>
+
+                    <p>
+                        Memilih nilai terbesar dari beberapa
+                        nilai yang diberikan.
+                    </p>
+
+                    <div class="code-block">
+
+                        <pre><code>.container {
+    padding: max(16px, 3vw);
+}</code></pre>
+
+                    </div>
+
+
+                    <h4>clamp()</h4>
+
+                    <p>
+                        Menentukan ukuran minimum, ukuran
+                        ideal yang fleksibel, dan ukuran
+                        maksimum.
+                    </p>
+
+                    <div class="code-block">
+
+                        <pre><code>h1 {
+    font-size: clamp(
+        2rem,
+        5vw,
+        4rem
+    );
+}</code></pre>
+
+                    </div>
+
+                    <p>
+                        Artinya ukuran heading tidak akan
+                        lebih kecil dari 2rem dan tidak
+                        akan lebih besar dari 4rem.
+                        Di antara batas tersebut, ukuran
+                        mengikuti 5vw.
+                    </p>
+
+
+                    <h3>5. CSS Box Model and Spacing</h3>
+
+                    <p>
+                        Setiap elemen HTML pada dasarnya
+                        memiliki struktur box model.
+                    </p>
+
+                    <div class="example-card">
+
+                        <h4>Four Components of Box Model</h4>
+
+                        <ul>
+                            <li>
+                                <strong>Content:</strong>
+                                Isi utama elemen.
+                            </li>
+
+                            <li>
+                                <strong>Padding:</strong>
+                                Jarak antara content dan border.
+                            </li>
+
+                            <li>
+                                <strong>Border:</strong>
+                                Garis pembatas elemen.
+                            </li>
+
+                            <li>
+                                <strong>Margin:</strong>
+                                Jarak di luar border.
+                            </li>
+                        </ul>
+
+                    </div>
+
+
+                    <h4>Before: Inconsistent Spacing</h4>
+
+                    <div class="code-block">
+
+                        <pre><code>.card-one {
+    margin: 10px;
+    padding: 15px;
 }
-@media (max-width: 560px) {
-  .cards { grid-template-columns: 1fr; }
-}</code></pre></div><p>Media query menerapkan aturan CSS berdasarkan kondisi seperti lebar viewport. Breakpoint dipilih berdasarkan kebutuhan konten.</p></section><section class="lesson-section reveal" id="mobile-first"><div class="code-block"><button class="code-copy" type="button">Copy code</button><pre><code>.cards { display: grid; grid-template-columns: 1fr; }
+
+.card-two {
+    margin: 25px;
+    padding: 10px;
+}
+
+.card-three {
+    margin: 18px;
+    padding: 30px;
+}</code></pre>
+
+                    </div>
+
+                    <p>
+                        Ukuran jarak yang tidak konsisten
+                        dapat membuat layout terlihat
+                        kurang terorganisasi.
+                    </p>
+
+
+                    <h4>After: Consistent Spacing</h4>
+
+                    <div class="code-block">
+
+                        <pre><code>:root {
+    --space-sm: 8px;
+    --space-md: 16px;
+    --space-lg: 24px;
+    --space-xl: 32px;
+}
+
+.card {
+    margin-bottom: var(--space-lg);
+    padding: var(--space-lg);
+}</code></pre>
+
+                    </div>
+
+
+                    <h3>6. box-sizing: border-box</h3>
+
+                    <p>
+                        Properti <code>box-sizing</code>
+                        menentukan bagaimana browser
+                        menghitung ukuran elemen.
+                    </p>
+
+                    <div class="code-block">
+
+                        <pre><code>*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}</code></pre>
+
+                    </div>
+
+                    <p>
+                        Dengan <code>border-box</code>,
+                        nilai width dan height sudah
+                        mencakup content, padding,
+                        dan border.
+                    </p>
+
+                    <p>
+                        Ini memudahkan pengaturan ukuran
+                        layout agar lebih mudah diprediksi.
+                    </p>
+
+
+                    <h3>7. Responsive Images</h3>
+
+                    <p>
+                        Gambar juga harus menyesuaikan
+                        ukuran container agar tidak
+                        menyebabkan horizontal overflow.
+                    </p>
+
+                    <div class="code-block">
+
+                        <pre><code>img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}</code></pre>
+
+                    </div>
+
+                    <p>
+                        <code>max-width: 100%</code>
+                        mencegah gambar menjadi lebih
+                        lebar daripada container.
+                    </p>
+
+
+                    <h3>8. Using object-fit</h3>
+
+                    <p>
+                        Properti <code>object-fit</code>
+                        mengatur bagaimana gambar atau video
+                        menyesuaikan ruang yang tersedia.
+                    </p>
+
+                    <div class="code-block">
+
+                        <pre><code>.product-image {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+}
+
+.product-thumbnail {
+    width: 100%;
+    height: 250px;
+    object-fit: contain;
+}</code></pre>
+
+                    </div>
+
+                    <div class="lesson-table-wrap">
+
+                        <table class="lesson-table">
+
+                            <thead>
+                                <tr>
+                                    <th>Value</th>
+                                    <th>Behavior</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+
+                                <tr>
+                                    <td>cover</td>
+                                    <td>
+                                        Mengisi container dan
+                                        dapat memotong gambar.
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td>contain</td>
+                                    <td>
+                                        Seluruh gambar terlihat,
+                                        tetapi mungkin menyisakan ruang.
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td>fill</td>
+                                    <td>
+                                        Memenuhi container dan
+                                        dapat mengubah proporsi gambar.
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td>none</td>
+                                    <td>
+                                        Menggunakan ukuran asli.
+                                    </td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+
+                    <div class="info-box">
+
+                        <strong>Remember:</strong>
+
+                        Gunakan ukuran fleksibel, spacing
+                        yang konsisten, dan gambar yang
+                        responsif agar layout dapat
+                        beradaptasi dengan baik.
+
+                    </div>
+
+                </section>
+
+
+                <!-- =================================
+                     03. FLEXBOX
+                ================================== -->
+
+                <section
+                    class="lesson-section reveal"
+                    id="flexbox"
+                >
+
+                    <p class="eyebrow">LESSON 03</p>
+
+                    <h2>Layout with Flexbox</h2>
+
+                    <p>
+                        Flexbox adalah CSS layout model
+                        yang dirancang untuk mengatur
+                        elemen dalam satu dimensi,
+                        baik secara horizontal maupun
+                        vertikal.
+                    </p>
+
+                    <p>
+                        Flexbox sangat berguna untuk
+                        membuat navigation bar, button
+                        groups, card layouts, dan
+                        alignment berbagai komponen.
+                    </p>
+
+
+                    <h3>1. What is Flexbox?</h3>
+
+                    <p>
+                        Flexbox bekerja dengan dua konsep:
+                    </p>
+
+                    <ul>
+                        <li>
+                            <strong>Flex Container:</strong>
+                            Elemen parent yang menggunakan
+                            <code>display: flex</code>.
+                        </li>
+
+                        <li>
+                            <strong>Flex Items:</strong>
+                            Elemen anak langsung di dalam
+                            flex container.
+                        </li>
+                    </ul>
+
+
+                    <h3>2. Enabling Flexbox</h3>
+
+                    <div class="code-block">
+
+                        <pre><code>.container {
+    display: flex;
+}</code></pre>
+
+                    </div>
+
+                    <p>
+                        Setelah menggunakan
+                        <code>display: flex</code>,
+                        child elements menjadi flex items.
+                    </p>
+
+
+                    <h3>3. Main Axis and Cross Axis</h3>
+
+                    <p>
+                        Flexbox memiliki dua sumbu utama.
+                    </p>
+
+                    <div class="lesson-table-wrap">
+
+                        <table class="lesson-table">
+
+                            <thead>
+                                <tr>
+                                    <th>Axis</th>
+                                    <th>Meaning</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+
+                                <tr>
+                                    <td>Main Axis</td>
+                                    <td>
+                                        Sumbu utama yang
+                                        mengikuti flex-direction.
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td>Cross Axis</td>
+                                    <td>
+                                        Sumbu yang tegak lurus
+                                        dengan main axis.
+                                    </td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+
+                    <h3>4. flex-direction</h3>
+
+                    <p>
+                        Menentukan arah susunan flex items.
+                    </p>
+
+                    <div class="code-block">
+
+                        <pre><code>.container {
+    display: flex;
+    flex-direction: row;
+}</code></pre>
+
+                    </div>
+
+                    <div class="lesson-table-wrap">
+
+                        <table class="lesson-table">
+
+                            <thead>
+                                <tr>
+                                    <th>Value</th>
+                                    <th>Direction</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+
+                                <tr>
+                                    <td>row</td>
+                                    <td>Horizontal, default.</td>
+                                </tr>
+
+                                <tr>
+                                    <td>row-reverse</td>
+                                    <td>Horizontal, reversed.</td>
+                                </tr>
+
+                                <tr>
+                                    <td>column</td>
+                                    <td>Vertical.</td>
+                                </tr>
+
+                                <tr>
+                                    <td>column-reverse</td>
+                                    <td>Vertical, reversed.</td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+
+                    <h3>5. justify-content</h3>
+
+                    <p>
+                        Mengatur distribusi flex items
+                        pada main axis.
+                    </p>
+
+                    <div class="code-block">
+
+                        <pre><code>.container {
+    display: flex;
+    justify-content: space-between;
+}</code></pre>
+
+                    </div>
+
+                    <p>Nilai yang sering digunakan:</p>
+
+                    <ul>
+                        <li><code>flex-start</code></li>
+                        <li><code>flex-end</code></li>
+                        <li><code>center</code></li>
+                        <li><code>space-between</code></li>
+                        <li><code>space-around</code></li>
+                        <li><code>space-evenly</code></li>
+                    </ul>
+
+
+                    <h3>6. align-items</h3>
+
+                    <p>
+                        Mengatur posisi flex items pada
+                        cross axis.
+                    </p>
+
+                    <div class="code-block">
+
+                        <pre><code>.container {
+    display: flex;
+    align-items: center;
+}</code></pre>
+
+                    </div>
+
+                    <p>
+                        Nilai yang umum digunakan antara lain
+                        <code>flex-start</code>,
+                        <code>flex-end</code>,
+                        <code>center</code>,
+                        <code>stretch</code>, dan
+                        <code>baseline</code>.
+                    </p>
+
+
+                    <h3>7. flex-wrap</h3>
+
+                    <p>
+                        Properti ini menentukan apakah
+                        flex items dapat berpindah ke
+                        baris berikutnya ketika ruang
+                        tidak mencukupi.
+                    </p>
+
+                    <div class="code-block">
+
+                        <pre><code>.container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+}</code></pre>
+
+                    </div>
+
+                    <p>
+                        Tanpa wrapping, item dapat
+                        mengalami penyempitan atau
+                        overflow tergantung konfigurasi.
+                    </p>
+
+
+                    <h3>8. gap</h3>
+
+                    <p>
+                        <code>gap</code> mengatur jarak
+                        antara flex items.
+                    </p>
+
+                    <div class="code-block">
+
+                        <pre><code>.container {
+    display: flex;
+    gap: 20px;
+}</code></pre>
+
+                    </div>
+
+
+                    <h3>9. flex-grow, flex-shrink, flex-basis</h3>
+
+                    <p>
+                        Ketiga properti ini mengatur
+                        bagaimana flex items menggunakan
+                        ruang yang tersedia.
+                    </p>
+
+                    <div class="code-block">
+
+                        <pre><code>.item {
+    flex-grow: 1;
+    flex-shrink: 1;
+    flex-basis: 200px;
+}</code></pre>
+
+                    </div>
+
+                    <ul>
+
+                        <li>
+                            <strong>flex-grow:</strong>
+                            Mengatur kemampuan item
+                            berkembang.
+                        </li>
+
+                        <li>
+                            <strong>flex-shrink:</strong>
+                            Mengatur kemampuan item
+                            menyusut.
+                        </li>
+
+                        <li>
+                            <strong>flex-basis:</strong>
+                            Menentukan ukuran dasar item
+                            sebelum distribusi ruang.
+                        </li>
+
+                    </ul>
+
+                    <p>
+                        Ketiganya juga dapat ditulis
+                        menggunakan shorthand:
+                    </p>
+
+                    <div class="code-block">
+
+                        <pre><code>.item {
+    flex: 1 1 200px;
+}</code></pre>
+
+                    </div>
+
+
+                    <h3>10. Practical Example: Navigation Bar</h3>
+
+                    <h4>HTML</h4>
+
+                    <div class="code-block">
+
+                        <pre><code>&lt;nav class="navbar"&gt;
+
+    &lt;h2&gt;My Website&lt;/h2&gt;
+
+    &lt;div class="nav-links"&gt;
+        &lt;a href="#"&gt;Home&lt;/a&gt;
+        &lt;a href="#"&gt;About&lt;/a&gt;
+        &lt;a href="#"&gt;Contact&lt;/a&gt;
+    &lt;/div&gt;
+
+&lt;/nav&gt;</code></pre>
+
+                    </div>
+
+                    <h4>CSS</h4>
+
+                    <div class="code-block">
+
+                        <pre><code>.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}</code></pre>
+
+                    </div>
+
+                    <p>
+                        Hasilnya adalah logo berada di satu sisi,
+                        sedangkan kumpulan link berada di sisi lain.
+                    </p>
+
+
+                    <h3>11. When Should You Use Flexbox?</h3>
+
+                    <ul>
+                        <li>Navigation bars.</li>
+                        <li>Centering elements.</li>
+                        <li>Button groups.</li>
+                        <li>Horizontal card arrangements.</li>
+                        <li>Aligning icons and text.</li>
+                    </ul>
+
+
+                    <div class="info-box">
+
+                        <strong>Remember:</strong>
+
+                        Flexbox sangat cocok untuk layout
+                        satu dimensi. Jika kamu membutuhkan
+                        pengaturan baris dan kolom secara
+                        bersamaan, pertimbangkan CSS Grid.
+
+                    </div>
+
+                </section>
+
+
+                <!-- =================================
+                     04. CSS GRID
+                ================================== -->
+
+                <section
+                    class="lesson-section reveal"
+                    id="css-grid"
+                >
+
+                    <p class="eyebrow">LESSON 04</p>
+
+                    <h2>Learn CSS: Grid</h2>
+
+                    <p>
+                        CSS Grid adalah layout system yang
+                        memungkinkan developer mengatur
+                        elemen dalam dua dimensi,
+                        yaitu baris dan kolom.
+                    </p>
+
+                    <p>
+                        Grid sangat cocok digunakan untuk
+                        dashboard, gallery, product listings,
+                        dan berbagai layout website.
+                    </p>
+
+
+                    <h3>1. What is CSS Grid?</h3>
+
+                    <p>
+                        Grid memiliki dua komponen utama:
+                    </p>
+
+                    <ul>
+                        <li>
+                            <strong>Grid Container:</strong>
+                            Parent element yang menggunakan
+                            <code>display: grid</code>.
+                        </li>
+
+                        <li>
+                            <strong>Grid Items:</strong>
+                            Child elements di dalam grid container.
+                        </li>
+                    </ul>
+
+
+                    <h3>2. Creating a Grid Container</h3>
+
+                    <div class="code-block">
+
+                        <pre><code>.container {
+    display: grid;
+}</code></pre>
+
+                    </div>
+
+
+                    <h3>3. grid-template-columns</h3>
+
+                    <p>
+                        Properti ini menentukan jumlah
+                        dan ukuran kolom pada grid.
+                    </p>
+
+                    <div class="code-block">
+
+                        <pre><code>.container {
+    display: grid;
+
+    grid-template-columns:
+        200px 200px 200px;
+}</code></pre>
+
+                    </div>
+
+                    <p>
+                        Contoh tersebut membuat tiga
+                        kolom yang masing-masing
+                        memiliki lebar 200px.
+                    </p>
+
+
+                    <h3>4. The fr Unit</h3>
+
+                    <p>
+                        Unit <code>fr</code> merupakan
+                        fractional unit yang digunakan
+                        untuk membagi ruang tersedia
+                        dalam grid.
+                    </p>
+
+                    <div class="code-block">
+
+                        <pre><code>.container {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+}</code></pre>
+
+                    </div>
+
+                    <p>
+                        Setiap kolom mendapatkan bagian
+                        ruang yang sama.
+                    </p>
+
+                    <p>
+                        Contoh pembagian yang berbeda:
+                    </p>
+
+                    <div class="code-block">
+
+                        <pre><code>.container {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+}</code></pre>
+
+                    </div>
+
+                    <p>
+                        Kolom pertama mendapatkan dua
+                        bagian, sedangkan kolom kedua
+                        mendapatkan satu bagian.
+                    </p>
+
+
+                    <h3>5. repeat() Function</h3>
+
+                    <p>
+                        Fungsi <code>repeat()</code>
+                        mempermudah penulisan track
+                        grid yang berulang.
+                    </p>
+
+                    <div class="code-block">
+
+                        <pre><code>.container {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+}</code></pre>
+
+                    </div>
+
+
+                    <h3>6. minmax() Function</h3>
+
+                    <p>
+                        <code>minmax()</code> menentukan
+                        ukuran minimum dan maksimum
+                        sebuah grid track.
+                    </p>
+
+                    <div class="code-block">
+
+                        <pre><code>.container {
+    display: grid;
+
+    grid-template-columns:
+        repeat(
+            3,
+            minmax(200px, 1fr)
+        );
+}</code></pre>
+
+                    </div>
+
+
+                    <h3>7. auto-fit and auto-fill</h3>
+
+                    <p>
+                        Keduanya membantu membuat grid
+                        yang dapat menyesuaikan jumlah
+                        kolom berdasarkan ruang tersedia.
+                    </p>
+
+                    <div class="code-block">
+
+                        <pre><code>.container {
+    display: grid;
+
+    grid-template-columns:
+        repeat(
+            auto-fit,
+            minmax(220px, 1fr)
+        );
+
+    gap: 20px;
+}</code></pre>
+
+                    </div>
+
+                    <p>
+                        <code>auto-fit</code> akan
+                        mengatur track agar item dapat
+                        memanfaatkan ruang yang tersedia.
+                    </p>
+
+                    <p>
+                        <code>auto-fill</code> mempertahankan
+                        sebanyak mungkin track yang dapat
+                        dibuat, termasuk track kosong.
+                    </p>
+
+
+                    <h3>8. grid-template-rows</h3>
+
+                    <p>
+                        Digunakan untuk menentukan ukuran
+                        baris pada grid.
+                    </p>
+
+                    <div class="code-block">
+
+                        <pre><code>.container {
+    display: grid;
+
+    grid-template-rows:
+        100px 200px 100px;
+}</code></pre>
+
+                    </div>
+
+
+                    <h3>9. gap, row-gap, column-gap</h3>
+
+                    <p>
+                        Digunakan untuk mengatur jarak
+                        antara baris dan kolom.
+                    </p>
+
+                    <div class="code-block">
+
+                        <pre><code>.container {
+    display: grid;
+
+    gap: 20px;
+
+    row-gap: 30px;
+    column-gap: 15px;
+}</code></pre>
+
+                    </div>
+
+
+                    <h3>10. grid-column and grid-row</h3>
+
+                    <p>
+                        Properti ini memungkinkan sebuah
+                        grid item menempati beberapa
+                        kolom atau baris.
+                    </p>
+
+                    <div class="code-block">
+
+                        <pre><code>.featured-card {
+    grid-column: span 2;
+}
+
+.large-card {
+    grid-row: span 2;
+}</code></pre>
+
+                    </div>
+
+
+                    <h3>11. Practical Example: Card Grid</h3>
+
+                    <h4>HTML</h4>
+
+                    <div class="code-block">
+
+                        <pre><code>&lt;div class="card-grid"&gt;
+
+    &lt;article class="card"&gt;
+        &lt;h3&gt;HTML&lt;/h3&gt;
+        &lt;p&gt;Website structure.&lt;/p&gt;
+    &lt;/article&gt;
+
+    &lt;article class="card"&gt;
+        &lt;h3&gt;CSS&lt;/h3&gt;
+        &lt;p&gt;Website styling.&lt;/p&gt;
+    &lt;/article&gt;
+
+    &lt;article class="card"&gt;
+        &lt;h3&gt;JavaScript&lt;/h3&gt;
+        &lt;p&gt;Website interaction.&lt;/p&gt;
+    &lt;/article&gt;
+
+&lt;/div&gt;</code></pre>
+
+                    </div>
+
+                    <h4>CSS</h4>
+
+                    <div class="code-block">
+
+                        <pre><code>.card-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 24px;
+}
+
+.card {
+    padding: 24px;
+    border-radius: 12px;
+    background-color: white;
+}</code></pre>
+
+                    </div>
+
+
+                    <h3>12. Flexbox vs CSS Grid</h3>
+
+                    <div class="lesson-table-wrap">
+
+                        <table class="lesson-table">
+
+                            <thead>
+                                <tr>
+                                    <th>Feature</th>
+                                    <th>Flexbox</th>
+                                    <th>Grid</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+
+                                <tr>
+                                    <td>Dimension</td>
+                                    <td>One-dimensional</td>
+                                    <td>Two-dimensional</td>
+                                </tr>
+
+                                <tr>
+                                    <td>Direction</td>
+                                    <td>Row or column</td>
+                                    <td>Rows and columns</td>
+                                </tr>
+
+                                <tr>
+                                    <td>Best for</td>
+                                    <td>Navigation and alignment</td>
+                                    <td>Complex page layouts</td>
+                                </tr>
+
+                                <tr>
+                                    <td>Container</td>
+                                    <td>display: flex</td>
+                                    <td>display: grid</td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+
+                    <div class="info-box">
+
+                        <strong>Remember:</strong>
+
+                        Flexbox dan Grid bukan kompetitor.
+                        Keduanya dapat digunakan bersama
+                        dalam satu website untuk kebutuhan
+                        layout yang berbeda.
+
+                    </div>
+
+                </section>
+
+
+                <!-- =================================
+                     05. RESPONSIVE DESIGN
+                ================================== -->
+
+                <section
+                    class="lesson-section reveal"
+                    id="responsive-design"
+                >
+
+                    <p class="eyebrow">LESSON 05</p>
+
+                    <h2>Learn Responsive Design</h2>
+
+                    <p>
+                        Setelah memahami Grid dan Flexbox,
+                        sekarang kita akan menggabungkan
+                        keduanya dengan media queries
+                        untuk membangun layout yang
+                        benar-benar responsif.
+                    </p>
+
+
+                    <h3>1. Viewport Meta Tag</h3>
+
+                    <p>
+                        Meta viewport memberi instruksi
+                        kepada browser tentang bagaimana
+                        halaman menyesuaikan viewport
+                        perangkat.
+                    </p>
+
+                    <div class="code-block">
+
+                        <pre><code>&lt;meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+&gt;</code></pre>
+
+                    </div>
+
+                    <ul>
+
+                        <li>
+                            <code>width=device-width</code>:
+                            Mengatur lebar layout viewport
+                            mengikuti lebar perangkat.
+                        </li>
+
+                        <li>
+                            <code>initial-scale=1.0</code>:
+                            Menentukan skala awal halaman.
+                        </li>
+
+                    </ul>
+
+
+                    <h3>2. What is a Media Query?</h3>
+
+                    <p>
+                        Media query adalah fitur CSS
+                        yang memungkinkan kita menerapkan
+                        aturan styling berdasarkan kondisi
+                        tertentu, misalnya lebar viewport.
+                    </p>
+
+                    <div class="code-block">
+
+                        <pre><code>@media (max-width: 768px) {
+
+    .container {
+        padding: 16px;
+    }
+
+}</code></pre>
+
+                    </div>
+
+                    <p>
+                        Kode tersebut menerapkan styling
+                        ketika viewport memiliki lebar
+                        maksimal 768px.
+                    </p>
+
+
+                    <h3>3. Common Media Query Conditions</h3>
+
+                    <div class="lesson-table-wrap">
+
+                        <table class="lesson-table">
+
+                            <thead>
+                                <tr>
+                                    <th>Condition</th>
+                                    <th>Meaning</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+
+                                <tr>
+                                    <td>
+                                        <code>max-width</code>
+                                    </td>
+                                    <td>
+                                        Berlaku pada viewport
+                                        sampai batas lebar tertentu.
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td>
+                                        <code>min-width</code>
+                                    </td>
+                                    <td>
+                                        Berlaku mulai dari
+                                        batas lebar tertentu.
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td>
+                                        <code>orientation</code>
+                                    </td>
+                                    <td>
+                                        Berdasarkan orientasi
+                                        layar.
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td>
+                                        <code>prefers-reduced-motion</code>
+                                    </td>
+                                    <td>
+                                        Mengikuti preferensi
+                                        pengguna terhadap animasi.
+                                    </td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+
+                    <h3>4. Understanding Breakpoints</h3>
+
+                    <p>
+                        Breakpoint merupakan titik ketika
+                        layout website perlu berubah
+                        untuk menyesuaikan ruang yang tersedia.
+                    </p>
+
+                    <p>
+                        Contoh ukuran yang dapat digunakan
+                        sebagai titik awal:
+                    </p>
+
+                    <div class="lesson-table-wrap">
+
+                        <table class="lesson-table">
+
+                            <thead>
+                                <tr>
+                                    <th>Viewport</th>
+                                    <th>Example Width</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+
+                                <tr>
+                                    <td>Small Mobile</td>
+                                    <td>360px</td>
+                                </tr>
+
+                                <tr>
+                                    <td>Large Mobile</td>
+                                    <td>480px</td>
+                                </tr>
+
+                                <tr>
+                                    <td>Tablet</td>
+                                    <td>768px</td>
+                                </tr>
+
+                                <tr>
+                                    <td>Small Desktop</td>
+                                    <td>1024px</td>
+                                </tr>
+
+                                <tr>
+                                    <td>Large Desktop</td>
+                                    <td>1280px+</td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                    <p>
+                        Angka tersebut hanyalah contoh.
+                        Breakpoint sebaiknya ditentukan
+                        berdasarkan kebutuhan konten,
+                        bukan semata-mata berdasarkan
+                        nama perangkat.
+                    </p>
+
+
+                    <h3>5. Before and After: Responsive Grid</h3>
+
+                    <h4>Before: Desktop-only Layout</h4>
+
+                    <div class="code-block">
+
+                        <pre><code>.cards {
+    display: grid;
+    grid-template-columns:
+        repeat(3, 1fr);
+}</code></pre>
+
+                    </div>
+
+                    <p>
+                        Layout selalu menggunakan tiga kolom,
+                        bahkan ketika viewport terlalu sempit.
+                    </p>
+
+
+                    <h4>After: Responsive Layout</h4>
+
+                    <div class="code-block">
+
+                        <pre><code>.cards {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: 24px;
+}
+
+@media (max-width: 900px) {
+
+    .cards {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+}</code></pre>
+
+                    </div>
+
+
+                    <h3>6. Mobile-first Approach</h3>
+
+                    <p>
+                        Mobile-first adalah pendekatan
+                        pengembangan responsive design
+                        yang dimulai dari layout layar kecil,
+                        kemudian ditingkatkan untuk layar
+                        yang lebih besar.
+                    </p>
+
+                    <h4>Mobile-first Example</h4>
+
+                    <div class="code-block">
+
+                        <pre><code>/* Base: Mobile */
+
+.cards {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+}
+
+/* Tablet */
+
 @media (min-width: 700px) {
-  .cards { grid-template-columns: repeat(2, 1fr); }
+
+    .cards {
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+
 }
+
+/* Desktop */
+
 @media (min-width: 1000px) {
-  .cards { grid-template-columns: repeat(3, 1fr); }
-}</code></pre></div><p>Mobile-first dimulai dari layout layar kecil, lalu menambah kolom atau fitur saat ruang layar bertambah.</p></section><section class="lesson-section reveal" id="testing"><h2>Responsive testing checklist</h2><ul><li>Pastikan meta viewport tersedia.</li><li>Periksa horizontal scrolling yang tidak disengaja.</li><li>Uji navigasi dengan sentuhan dan keyboard.</li><li>Pastikan teks dan tombol mudah dibaca.</li><li>Uji beberapa lebar viewport melalui browser DevTools.</li></ul></section><nav class="chapter-nav"><span></span><a href="../index.html#learning-path">Back to learning path →</a></nav></article><aside class="lesson-aside"><h3>ON THIS PAGE</h3><nav><a href="#responsive">Responsive design</a><a href="#viewport">Viewport and fluid layout</a><a href="#media">Media queries</a><a href="#mobile-first">Mobile-first approach</a><a href="#testing">Responsive testing checklist</a></nav></aside></div></main><footer class="site-footer">
-    <div class="section-shell footer-inner">
-        <a class="brand" href="../index.html">
-            <span class="brand-mark">D</span>
+
+    .cards {
+        grid-template-columns:
+            repeat(3, 1fr);
+    }
+
+}</code></pre>
+
+                    </div>
+
+                    <p>
+                        Perhatikan bahwa styling dasar
+                        dibuat untuk mobile. Aturan
+                        tambahan baru diterapkan ketika
+                        layar semakin lebar.
+                    </p>
+
+
+                    <h3>7. Responsive Navigation</h3>
+
+                    <p>
+                        Navigation bar desktop yang memiliki
+                        banyak link sering kali tidak cukup
+                        ruang pada layar smartphone.
+                    </p>
+
+                    <h4>Desktop Layout</h4>
+
+                    <div class="code-block">
+
+                        <pre><code>.nav-links {
+    display: flex;
+    gap: 24px;
+}</code></pre>
+
+                    </div>
+
+                    <h4>Mobile Layout</h4>
+
+                    <div class="code-block">
+
+                        <pre><code>@media (max-width: 700px) {
+
+    .nav-links {
+        display: none;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+}</code></pre>
+
+                    </div>
+
+                    <p>
+                        Dalam implementasi sebenarnya,
+                        tombol menu perlu dikendalikan
+                        menggunakan JavaScript agar
+                        pengguna dapat membuka dan
+                        menutup navigasi.
+                    </p>
+
+
+                    <h3>8. Responsive Typography</h3>
+
+                    <p>
+                        Ukuran heading yang terlalu besar
+                        pada smartphone dapat menyebabkan
+                        teks terpotong atau layout berantakan.
+                    </p>
+
+                    <div class="code-block">
+
+                        <pre><code>h1 {
+    font-size: clamp(
+        2rem,
+        5vw,
+        4rem
+    );
+}
+
+p {
+    font-size: clamp(
+        0.95rem,
+        1.2vw,
+        1.125rem
+    );
+}</code></pre>
+
+                    </div>
+
+
+                    <h3>9. Responsive Images with picture</h3>
+
+                    <p>
+                        Elemen HTML <code>&lt;picture&gt;</code>
+                        memungkinkan browser memilih sumber
+                        gambar yang berbeda berdasarkan
+                        kondisi media.
+                    </p>
+
+                    <div class="code-block">
+
+                        <pre><code>&lt;picture&gt;
+
+    &lt;source
+        media="(max-width: 600px)"
+        srcset="images/mobile.jpg"
+    &gt;
+
+    &lt;img
+        src="images/desktop.jpg"
+        alt="Website preview"
+    &gt;
+
+&lt;/picture&gt;</code></pre>
+
+                    </div>
+
+                    <p>
+                        Dalam contoh tersebut, browser
+                        dapat menggunakan gambar mobile
+                        ketika kondisi media terpenuhi.
+                    </p>
+
+
+                    <h3>10. Responsive Design Best Practices</h3>
+
+                    <ul>
+
+                        <li>
+                            Gunakan flexible widths.
+                        </li>
+
+                        <li>
+                            Hindari fixed dimensions
+                            yang tidak diperlukan.
+                        </li>
+
+                        <li>
+                            Gunakan media queries
+                            berdasarkan kebutuhan layout.
+                        </li>
+
+                        <li>
+                            Pastikan gambar menyesuaikan
+                            container.
+                        </li>
+
+                        <li>
+                            Gunakan ukuran font yang
+                            nyaman dibaca.
+                        </li>
+
+                        <li>
+                            Pastikan tombol memiliki
+                            area interaksi yang memadai.
+                        </li>
+
+                    </ul>
+
+
+                    <div class="info-box">
+
+                        <strong>Remember:</strong>
+
+                        Mobile-first membantu kita
+                        memprioritaskan konten penting
+                        terlebih dahulu. Setelah itu,
+                        layout dapat dikembangkan
+                        untuk layar yang lebih besar.
+
+                    </div>
+
+                </section>
+
+
+                <!-- =================================
+                     06. DOCUMENTATION AND DEBUGGING
+                ================================== -->
+
+                <section
+                    class="lesson-section reveal"
+                    id="documentation-debugging"
+                >
+
+                    <p class="eyebrow">LESSON 06</p>
+
+                    <h2>
+                        Learn CSS: Documentation and Debugging
+                    </h2>
+
+                    <p>
+                        Menulis CSS bukan hanya tentang
+                        membuat styling yang berfungsi.
+                        Kita juga harus memahami cara
+                        membaca dokumentasi, menemukan
+                        kesalahan, dan memperbaiki kode.
+                    </p>
+
+
+                    <h3>1. What is CSS Documentation?</h3>
+
+                    <p>
+                        CSS documentation adalah referensi
+                        teknis yang menjelaskan properti,
+                        selector, nilai, aturan, dan
+                        perilaku CSS.
+                    </p>
+
+                    <p>
+                        Dokumentasi membantu developer
+                        memahami cara menggunakan fitur
+                        CSS dengan benar.
+                    </p>
+
+
+                    <h3>2. Useful CSS Documentation</h3>
+
+                    <ul>
+
+                        <li>
+                            <a
+                                href="https://developer.mozilla.org/en-US/docs/Web/CSS"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
+                                MDN CSS Reference
+                            </a>
+                            – Referensi properti dan konsep CSS.
+                        </li>
+
+                        <li>
+                            <a
+                                href="https://www.w3.org/Style/CSS/"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
+                                W3C CSS
+                            </a>
+                            – Informasi standar CSS.
+                        </li>
+
+                        <li>
+                            <a
+                                href="https://www.w3.org/TR/css/"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
+                                CSS Specifications
+                            </a>
+                            – Spesifikasi teknis CSS.
+                        </li>
+
+                    </ul>
+
+
+                    <h3>3. What is Debugging?</h3>
+
+                    <p>
+                        Debugging adalah proses
+                        mengidentifikasi, menganalisis,
+                        dan memperbaiki kesalahan
+                        dalam program atau kode.
+                    </p>
+
+                    <p>
+                        Dalam CSS, kesalahan dapat berupa:
+                    </p>
+
+                    <ul>
+
+                        <li>Layout tidak sesuai harapan.</li>
+
+                        <li>Elemen tidak muncul.</li>
+
+                        <li>Warna atau ukuran tidak berubah.</li>
+
+                        <li>Elemen mengalami overflow.</li>
+
+                        <li>Media query tidak bekerja.</li>
+
+                        <li>Selector tidak memilih elemen yang benar.</li>
+
+                    </ul>
+
+
+                    <h3>4. Browser Developer Tools</h3>
+
+                    <p>
+                        Browser Developer Tools merupakan
+                        kumpulan alat yang membantu developer
+                        memeriksa dan menganalisis halaman web.
+                    </p>
+
+                    <p>
+                        Pada Chrome, kamu dapat membukanya
+                        dengan:
+                    </p>
+
+                    <div class="code-block">
+
+                        <pre><code>F12
+
+Ctrl + Shift + I</code></pre>
+
+                    </div>
+
+                    <p>
+                        Beberapa fitur penting:
+                    </p>
+
+                    <div class="lesson-table-wrap">
+
+                        <table class="lesson-table">
+
+                            <thead>
+                                <tr>
+                                    <th>Tool</th>
+                                    <th>Purpose</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+
+                                <tr>
+                                    <td>Elements</td>
+                                    <td>
+                                        Memeriksa struktur HTML
+                                        dan CSS.
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td>Styles</td>
+                                    <td>
+                                        Memeriksa dan mengubah
+                                        CSS secara langsung.
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td>Computed</td>
+                                    <td>
+                                        Melihat hasil akhir
+                                        computed CSS.
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td>Console</td>
+                                    <td>
+                                        Melihat pesan error
+                                        dan warning JavaScript.
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td>Network</td>
+                                    <td>
+                                        Memeriksa request
+                                        dan resource website.
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td>Device Toolbar</td>
+                                    <td>
+                                        Menguji tampilan
+                                        pada berbagai viewport.
+                                    </td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+
+                    <h3>5. Inspecting CSS Properties</h3>
+
+                    <p>
+                        Contoh ketika sebuah elemen
+                        tidak berada di tengah halaman.
+                    </p>
+
+                    <h4>Problem</h4>
+
+                    <div class="code-block">
+
+                        <pre><code>.container {
+    display: flex;
+    justify-content: center;
+}</code></pre>
+
+                    </div>
+
+                    <p>
+                        Developer mengharapkan elemen
+                        berada di tengah secara horizontal
+                        dan vertikal.
+                    </p>
+
+                    <h4>Solution</h4>
+
+                    <div class="code-block">
+
+                        <pre><code>.container {
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    min-height: 300px;
+}</code></pre>
+
+                    </div>
+
+                    <p>
+                        <code>justify-content</code>
+                        mengatur main axis, sedangkan
+                        <code>align-items</code>
+                        mengatur cross axis.
+                        Tinggi container juga perlu
+                        tersedia agar posisi vertikal
+                        dapat terlihat.
+                    </p>
+
+
+                    <h3>6. Understanding CSS Specificity</h3>
+
+                    <p>
+                        CSS specificity menentukan
+                        tingkat prioritas selector
+                        ketika beberapa aturan mencoba
+                        mengatur elemen yang sama.
+                    </p>
+
+                    <div class="code-block">
+
+                        <pre><code>p {
+    color: blue;
+}
+
+.text {
+    color: green;
+}
+
+#description {
+    color: red;
+}</code></pre>
+
+                    </div>
+
+                    <p>
+                        Jika sebuah paragraf memiliki
+                        class <code>text</code> dan ID
+                        <code>description</code>, aturan
+                        ID memiliki specificity lebih
+                        tinggi dibanding class dan
+                        element selector.
+                    </p>
+
+
+                    <h3>7. Common CSS Errors</h3>
+
+                    <div class="lesson-table-wrap">
+
+                        <table class="lesson-table">
+
+                            <thead>
+                                <tr>
+                                    <th>Error</th>
+                                    <th>Cause</th>
+                                    <th>Solution</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+
+                                <tr>
+                                    <td>Missing semicolon</td>
+                                    <td>
+                                        Deklarasi tidak
+                                        diakhiri semicolon.
+                                    </td>
+                                    <td>
+                                        Tambahkan ;.
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td>Invalid property</td>
+                                    <td>
+                                        Nama properti salah.
+                                    </td>
+                                    <td>
+                                        Periksa dokumentasi.
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td>Wrong selector</td>
+                                    <td>
+                                        Selector tidak cocok.
+                                    </td>
+                                    <td>
+                                        Periksa HTML dan selector.
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td>Overflow</td>
+                                    <td>
+                                        Konten melebihi container.
+                                    </td>
+                                    <td>
+                                        Periksa width dan layout.
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td>Specificity conflict</td>
+                                    <td>
+                                        Aturan lain lebih prioritas.
+                                    </td>
+                                    <td>
+                                        Periksa cascade dan specificity.
+                                    </td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+
+                    <h3>8. Debugging Workflow</h3>
+
+                    <ol>
+
+                        <li>
+                            Identifikasi masalah yang terlihat.
+                        </li>
+
+                        <li>
+                            Buka Developer Tools.
+                        </li>
+
+                        <li>
+                            Pilih elemen yang bermasalah.
+                        </li>
+
+                        <li>
+                            Periksa computed styles.
+                        </li>
+
+                        <li>
+                            Uji perubahan CSS sementara.
+                        </li>
+
+                        <li>
+                            Perbaiki kode sumber.
+                        </li>
+
+                        <li>
+                            Refresh halaman dan lakukan pengujian.
+                        </li>
+
+                    </ol>
+
+
+                    <div class="info-box">
+
+                        <strong>Remember:</strong>
+
+                        Jangan langsung menambahkan banyak
+                        CSS ketika menemukan masalah.
+                        Periksa terlebih dahulu penyebabnya
+                        menggunakan Developer Tools.
+
+                    </div>
+
+                </section>
+
+
+                <!-- =================================
+                     07. COMPANY HOME PAGE
+                ================================== -->
+
+                <section
+                    class="lesson-section reveal"
+                    id="company-home-page"
+                >
+
+                    <p class="eyebrow">
+                        LESSON 07 · CHALLENGE PROJECT
+                    </p>
+
+                    <h2>Challenge Project: Company Home Page</h2>
+
+                    <p>
+                        Dalam project ini, kita diminta
+                        membangun halaman utama sebuah
+                        perusahaan menggunakan HTML dan CSS.
+                    </p>
+
+                    <p>
+                        Tujuannya bukan hanya membuat
+                        website terlihat menarik, tetapi
+                        juga mengorganisasi konten
+                        perusahaan dengan layout yang
+                        baik dan mudah digunakan.
+                    </p>
+
+
+                    <h3>1. Project Overview</h3>
+
+                    <p>
+                        Company Home Page biasanya
+                        menampilkan informasi seperti:
+                    </p>
+
+                    <ul>
+
+                        <li>Company introduction.</li>
+
+                        <li>Products or services.</li>
+
+                        <li>Company mission.</li>
+
+                        <li>Team members.</li>
+
+                        <li>Contact information.</li>
+
+                        <li>Call to action.</li>
+
+                    </ul>
+
+
+                    <h3>2. Suggested Website Structure</h3>
+
+                    <div class="code-block">
+
+                        <pre><code>company-homepage/
+│
+├── index.html
+│
+├── style.css
+│
+└── images/
+    ├── logo.png
+    ├── hero.jpg
+    ├── team.jpg
+    └── product.jpg</code></pre>
+
+                    </div>
+
+
+                    <h3>3. HTML Structure</h3>
+
+                    <div class="code-block">
+
+                        <pre><code>&lt;header&gt;
+    &lt;nav&gt;
+        &lt;h1&gt;Company Name&lt;/h1&gt;
+
+        &lt;a href="#about"&gt;About&lt;/a&gt;
+        &lt;a href="#services"&gt;Services&lt;/a&gt;
+        &lt;a href="#contact"&gt;Contact&lt;/a&gt;
+    &lt;/nav&gt;
+&lt;/header&gt;
+
+&lt;main&gt;
+
+    &lt;section class="hero"&gt;
+        &lt;h2&gt;Building Better Solutions&lt;/h2&gt;
+        &lt;p&gt;
+            We create innovative solutions.
+        &lt;/p&gt;
+
+        &lt;a href="#services"&gt;
+            Explore Services
+        &lt;/a&gt;
+    &lt;/section&gt;
+
+    &lt;section id="about"&gt;
+        &lt;h2&gt;About Us&lt;/h2&gt;
+        &lt;p&gt;Company introduction.&lt;/p&gt;
+    &lt;/section&gt;
+
+    &lt;section id="services"&gt;
+        &lt;h2&gt;Our Services&lt;/h2&gt;
+    &lt;/section&gt;
+
+&lt;/main&gt;
+
+&lt;footer id="contact"&gt;
+    &lt;p&gt;Contact information&lt;/p&gt;
+&lt;/footer&gt;</code></pre>
+
+                    </div>
+
+
+                    <h3>4. CSS Layout</h3>
+
+                    <div class="code-block">
+
+                        <pre><code>*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 20px 5%;
+}
+
+.hero {
+    padding: 100px 5%;
+    text-align: center;
+}
+
+.services {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 24px;
+}
+
+@media (max-width: 768px) {
+
+    .services {
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+
+}
+
+@media (max-width: 550px) {
+
+    .services {
+        grid-template-columns: 1fr;
+    }
+
+}</code></pre>
+
+                    </div>
+
+
+                    <h3>5. Project Design Considerations</h3>
+
+                    <ul>
+
+                        <li>
+                            Gunakan visual hierarchy
+                            pada heading dan konten.
+                        </li>
+
+                        <li>
+                            Pastikan navigasi mudah ditemukan.
+                        </li>
+
+                        <li>
+                            Gunakan spacing yang konsisten.
+                        </li>
+
+                        <li>
+                            Pastikan gambar memiliki
+                            ukuran yang responsif.
+                        </li>
+
+                        <li>
+                            Gunakan layout yang sesuai
+                            dengan berbagai ukuran layar.
+                        </li>
+
+                    </ul>
+
+
+                    <h3>6. Project Checklist</h3>
+
+                    <ul>
+
+                        <li>
+                            Website memiliki header dan navigation.
+                        </li>
+
+                        <li>
+                            Website memiliki hero section.
+                        </li>
+
+                        <li>
+                            Konten perusahaan tersusun dengan baik.
+                        </li>
+
+                        <li>
+                            Layout menggunakan Flexbox atau Grid.
+                        </li>
+
+                        <li>
+                            Website dapat digunakan pada mobile.
+                        </li>
+
+                        <li>
+                            Tidak ada horizontal overflow
+                            yang tidak disengaja.
+                        </li>
+
+                    </ul>
+
+
+                    <div class="info-box">
+
+                        <strong>Learning Outcome:</strong>
+
+                        Project ini menggabungkan HTML
+                        structure, CSS styling, layout,
+                        dan responsive design dalam
+                        sebuah website perusahaan.
+
+                    </div>
+
+                </section>
+
+
+                <!-- =================================
+                     08. RESPONSIVE CLUB WEBSITE
+                ================================== -->
+
+                <section
+                    class="lesson-section reveal"
+                    id="responsive-club"
+                >
+
+                    <p class="eyebrow">
+                        LESSON 08 · CHALLENGE PROJECT
+                    </p>
+
+                    <h2>
+                        Challenge Project: Responsive Club Website
+                    </h2>
+
+                    <p>
+                        Project ini meminta kita membangun
+                        sebuah website untuk komunitas
+                        atau klub dengan layout yang
+                        responsif.
+                    </p>
+
+                    <p>
+                        Berbeda dari project sebelumnya,
+                        fokus utama project ini adalah
+                        menggabungkan berbagai teknik
+                        responsive layout dalam satu
+                        website.
+                    </p>
+
+
+                    <h3>1. Project Overview</h3>
+
+                    <p>
+                        Contoh website klub dapat berisi:
+                    </p>
+
+                    <ul>
+
+                        <li>Club introduction.</li>
+
+                        <li>Upcoming events.</li>
+
+                        <li>Member profiles.</li>
+
+                        <li>Photo gallery.</li>
+
+                        <li>Location and contact.</li>
+
+                    </ul>
+
+
+                    <h3>2. Suggested Folder Structure</h3>
+
+                    <div class="code-block">
+
+                        <pre><code>responsive-club/
+│
+├── index.html
+│
+├── css/
+│   └── style.css
+│
+├── images/
+│   ├── club-logo.png
+│   ├── event-1.jpg
+│   ├── event-2.jpg
+│   └── members.jpg
+│
+└── assets/
+    └── icons/</code></pre>
+
+                    </div>
+
+
+                    <h3>3. Responsive HTML Structure</h3>
+
+                    <div class="code-block">
+
+                        <pre><code>&lt;header class="header"&gt;
+
+    &lt;nav class="navbar"&gt;
+        &lt;h1&gt;Creative Club&lt;/h1&gt;
+
+        &lt;div class="nav-links"&gt;
+            &lt;a href="#home"&gt;Home&lt;/a&gt;
+            &lt;a href="#events"&gt;Events&lt;/a&gt;
+            &lt;a href="#members"&gt;Members&lt;/a&gt;
+        &lt;/div&gt;
+    &lt;/nav&gt;
+
+&lt;/header&gt;
+
+&lt;main&gt;
+
+    &lt;section class="hero" id="home"&gt;
+        &lt;h2&gt;Join Our Community&lt;/h2&gt;
+        &lt;p&gt;Learn, create, and connect.&lt;/p&gt;
+    &lt;/section&gt;
+
+    &lt;section class="events" id="events"&gt;
+
+        &lt;article class="event-card"&gt;
+            &lt;h3&gt;Event One&lt;/h3&gt;
+            &lt;p&gt;Event description.&lt;/p&gt;
+        &lt;/article&gt;
+
+        &lt;article class="event-card"&gt;
+            &lt;h3&gt;Event Two&lt;/h3&gt;
+            &lt;p&gt;Event description.&lt;/p&gt;
+        &lt;/article&gt;
+
+        &lt;article class="event-card"&gt;
+            &lt;h3&gt;Event Three&lt;/h3&gt;
+            &lt;p&gt;Event description.&lt;/p&gt;
+        &lt;/article&gt;
+
+    &lt;/section&gt;
+
+&lt;/main&gt;
+
+&lt;footer&gt;
+    &lt;p&gt;Creative Club 2026&lt;/p&gt;
+&lt;/footer&gt;</code></pre>
+
+                    </div>
+
+
+                    <h3>4. Desktop Layout with CSS Grid</h3>
+
+                    <div class="code-block">
+
+                        <pre><code>.events {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: 24px;
+
+    padding: 40px;
+}
+
+.event-card {
+    padding: 24px;
+    border-radius: 12px;
+}</code></pre>
+
+                    </div>
+
+
+                    <h3>5. Responsive Tablet Layout</h3>
+
+                    <div class="code-block">
+
+                        <pre><code>@media (max-width: 900px) {
+
+    .events {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        padding: 24px;
+    }
+
+}</code></pre>
+
+                    </div>
+
+
+                    <h3>6. Responsive Mobile Layout</h3>
+
+                    <div class="code-block">
+
+                        <pre><code>@media (max-width: 600px) {
+
+    .events {
+        grid-template-columns: 1fr;
+        padding: 16px;
+    }
+
+    .navbar {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .nav-links {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+}</code></pre>
+
+                    </div>
+
+
+                    <h3>7. Testing Different Screen Sizes</h3>
+
+                    <p>
+                        Website harus diuji pada berbagai
+                        ukuran viewport.
+                    </p>
+
+                    <div class="lesson-table-wrap">
+
+                        <table class="lesson-table">
+
+                            <thead>
+                                <tr>
+                                    <th>Test Device</th>
+                                    <th>Example Viewport</th>
+                                    <th>Expected Result</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+
+                                <tr>
+                                    <td>Mobile</td>
+                                    <td>375px</td>
+                                    <td>One column</td>
+                                </tr>
+
+                                <tr>
+                                    <td>Tablet</td>
+                                    <td>768px</td>
+                                    <td>Two columns</td>
+                                </tr>
+
+                                <tr>
+                                    <td>Laptop</td>
+                                    <td>1366px</td>
+                                    <td>Three columns</td>
+                                </tr>
+
+                                <tr>
+                                    <td>Large Desktop</td>
+                                    <td>1920px</td>
+                                    <td>Centered content</td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+
+                    <h3>8. Project Requirements Checklist</h3>
+
+                    <ul>
+
+                        <li>
+                            Gunakan HTML semantic elements.
+                        </li>
+
+                        <li>
+                            Buat navigation yang mudah digunakan.
+                        </li>
+
+                        <li>
+                            Gunakan CSS Grid atau Flexbox.
+                        </li>
+
+                        <li>
+                            Tambahkan media queries.
+                        </li>
+
+                        <li>
+                            Pastikan gambar responsif.
+                        </li>
+
+                        <li>
+                            Perhatikan spacing dan typography.
+                        </li>
+
+                        <li>
+                            Uji website pada berbagai viewport.
+                        </li>
+
+                    </ul>
+
+
+                    <div class="info-box">
+
+                        <strong>Learning Outcome:</strong>
+
+                        Kamu akan belajar menggabungkan
+                        berbagai teknik CSS untuk
+                        membangun website komunitas
+                        yang dapat beradaptasi dengan
+                        berbagai ukuran layar.
+
+                    </div>
+
+                </section>
+
+
+                <!-- =================================
+                     09. CHAPTER REVIEW
+                ================================== -->
+
+                <section
+                    class="lesson-section reveal"
+                    id="review"
+                >
+
+                    <p class="eyebrow">
+                        LESSON 09 · CHAPTER REVIEW
+                    </p>
+
+                    <h2>
+                        Review: Making a Website Responsive
+                    </h2>
+
+                    <p>
+                        Pada chapter ini kita telah
+                        mempelajari bagaimana membuat
+                        website yang dapat menyesuaikan
+                        berbagai ukuran layar.
+                    </p>
+
+
+                    <h3>Chapter Summary</h3>
+
+                    <div class="lesson-table-wrap">
+
+                        <table class="lesson-table">
+
+                            <thead>
+                                <tr>
+                                    <th>Topic</th>
+                                    <th>Key Concepts</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+
+                                <tr>
+                                    <td>Introduction</td>
+                                    <td>
+                                        Responsive design,
+                                        viewport, fluid layout.
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td>Grids and Spacing</td>
+                                    <td>
+                                        Relative units,
+                                        box model, clamp,
+                                        minmax, responsive images.
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td>Flexbox</td>
+                                    <td>
+                                        Main axis, cross axis,
+                                        alignment, wrapping.
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td>CSS Grid</td>
+                                    <td>
+                                        Columns, rows, fr,
+                                        repeat, minmax, auto-fit.
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td>Responsive Design</td>
+                                    <td>
+                                        Media queries,
+                                        breakpoints, mobile-first.
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td>Documentation</td>
+                                    <td>
+                                        MDN, DevTools,
+                                        debugging, specificity.
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td>Company Home Page</td>
+                                    <td>
+                                        Company layout,
+                                        sections, content.
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td>Responsive Club Website</td>
+                                    <td>
+                                        Responsive components,
+                                        adaptive layout, testing.
+                                    </td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+
+                    <h3>Technical Vocabulary</h3>
+
+                    <div class="lesson-table-wrap">
+
+                        <table class="lesson-table">
+
+                            <thead>
+                                <tr>
+                                    <th>English Term</th>
+                                    <th>Indonesian Meaning</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+
+                                <tr>
+                                    <td>Responsive Design</td>
+                                    <td>Desain responsif.</td>
+                                </tr>
+
+                                <tr>
+                                    <td>Viewport</td>
+                                    <td>Area tampilan browser.</td>
+                                </tr>
+
+                                <tr>
+                                    <td>Fluid Layout</td>
+                                    <td>Layout fleksibel.</td>
+                                </tr>
+
+                                <tr>
+                                    <td>Breakpoint</td>
+                                    <td>Titik perubahan layout.</td>
+                                </tr>
+
+                                <tr>
+                                    <td>Media Query</td>
+                                    <td>Aturan CSS berdasarkan kondisi.</td>
+                                </tr>
+
+                                <tr>
+                                    <td>Mobile-first</td>
+                                    <td>Pendekatan mulai dari mobile.</td>
+                                </tr>
+
+                                <tr>
+                                    <td>Flex Container</td>
+                                    <td>Elemen parent Flexbox.</td>
+                                </tr>
+
+                                <tr>
+                                    <td>Flex Item</td>
+                                    <td>Elemen anak Flexbox.</td>
+                                </tr>
+
+                                <tr>
+                                    <td>Main Axis</td>
+                                    <td>Sumbu utama.</td>
+                                </tr>
+
+                                <tr>
+                                    <td>Cross Axis</td>
+                                    <td>Sumbu silang.</td>
+                                </tr>
+
+                                <tr>
+                                    <td>Grid Container</td>
+                                    <td>Elemen parent CSS Grid.</td>
+                                </tr>
+
+                                <tr>
+                                    <td>Grid Track</td>
+                                    <td>Baris atau kolom grid.</td>
+                                </tr>
+
+                                <tr>
+                                    <td>Overflow</td>
+                                    <td>Konten yang melampaui batas.</td>
+                                </tr>
+
+                                <tr>
+                                    <td>Debugging</td>
+                                    <td>Proses mencari dan memperbaiki error.</td>
+                                </tr>
+
+                                <tr>
+                                    <td>Cross-device Testing</td>
+                                    <td>Pengujian berbagai perangkat.</td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+
+                    <h3>Practice Questions</h3>
+
+                    <ol>
+
+                        <li>
+                            Apa yang dimaksud dengan
+                            Responsive Web Design?
+                        </li>
+
+                        <li>
+                            Mengapa penggunaan fixed width
+                            dapat menyebabkan masalah
+                            pada layar mobile?
+                        </li>
+
+                        <li>
+                            Apa perbedaan px, %, em,
+                            rem, vw, dan vh?
+                        </li>
+
+                        <li>
+                            Apa fungsi CSS clamp()?
+                        </li>
+
+                        <li>
+                            Jelaskan perbedaan
+                            main axis dan cross axis
+                            pada Flexbox.
+                        </li>
+
+                        <li>
+                            Apa perbedaan Flexbox
+                            dan CSS Grid?
+                        </li>
+
+                        <li>
+                            Bagaimana cara kerja
+                            media query?
+                        </li>
+
+                        <li>
+                            Mengapa mobile-first
+                            approach sering digunakan?
+                        </li>
+
+                        <li>
+                            Apa fungsi browser
+                            Developer Tools?
+                        </li>
+
+                        <li>
+                            Bagaimana cara mengidentifikasi
+                            horizontal overflow?
+                        </li>
+
+                    </ol>
+
+
+                    <h3>Final Takeaway</h3>
+
+                    <div class="info-box">
+
+                        Responsive web design merupakan
+                        keterampilan penting dalam
+                        frontend development.
+
+                        Website yang baik bukan hanya
+                        terlihat bagus pada komputer,
+                        tetapi juga tetap mudah digunakan
+                        pada tablet, smartphone,
+                        dan berbagai ukuran layar lainnya.
+
+                    </div>
+
+                </section>
+
+
+                <!-- CHAPTER NAVIGATION -->
+
+                <nav class="chapter-nav">
+
+                    <a href="Improved_Styling_with_CSS.html">
+                        ← Previous Chapter
+                    </a>
+
+                    <a href="../index.html#learning-path">
+                        Back to Learning Path →
+                    </a>
+
+                </nav>
+
+            </article>
+
+
+            <!-- TABLE OF CONTENTS -->
+
+            <aside class="lesson-aside">
+
+                <h3>ON THIS PAGE</h3>
+
+                <nav>
+
+                    <a href="#introduction">
+                        Introduction
+                    </a>
+
+                    <a href="#grids-spacing">
+                        Responsive Grids and Spacing
+                    </a>
+
+                    <a href="#flexbox">
+                        Layout with Flexbox
+                    </a>
+
+                    <a href="#css-grid">
+                        Learn CSS: Grid
+                    </a>
+
+                    <a href="#responsive-design">
+                        Learn Responsive Design
+                    </a>
+
+                    <a href="#documentation-debugging">
+                        Documentation and Debugging
+                    </a>
+
+                    <a href="#company-home-page">
+                        Company Home Page
+                    </a>
+
+                    <a href="#responsive-club">
+                        Responsive Club Website
+                    </a>
+
+                    <a href="#review">
+                        Chapter Review
+                    </a>
+
+                </nav>
+
+            </aside>
+
+        </div>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer class="site-footer">
+
+        <div class="section-shell footer-inner">
+
+            <a class="brand" href="../index.html">
+
+                <span class="brand-mark">D</span>
+
+                <span>
+                    Dev<span class="brand-accent">Library</span>
+                    <small>KEEP LEARNING. KEEP BUILDING.</small>
+                </span>
+
+            </a>
+
+            <p>
+                A living document of a developer's learning journey.
+            </p>
+
+            <a class="back-top" href="#top">
+                Back to top ↑
+            </a>
+
+        </div>
+
+
+        <div class="section-shell footer-bottom">
+
             <span>
-                Dev<span class="brand-accent">Library</span>
-                <small>KEEP LEARNING. KEEP BUILDING.</small>
+                Built with HTML, CSS &amp; JavaScript
             </span>
-        </a>
 
-        <p>A living document of a developer's learning journey.</p>
-        <a class="back-top" href="#top">Back to top ↑</a>
-    </div>
+            <span>
+                Personal learning project · 2026
+            </span>
 
-    <div class="section-shell footer-bottom">
-        <span>Built with HTML, CSS &amp; JavaScript</span>
-        <span>Personal learning project · 2026</span>
-    </div>
-</footer></body></html>
+        </div>
+
+    </footer>
+
+</body>
+</html>

@@ -1,81 +1,2454 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Improved Styling with CSS | DevLibrary</title><link rel="stylesheet" href="../assets/css/style.css"><script src="../assets/js/app.js" defer></script></head><body id="top">
-<header class="site-header">
-    <nav class="navbar section-shell" aria-label="Main navigation">
-        <a class="brand" href="../index.html">
-            <span class="brand-mark">D</span>
-            <span>
-                Dev<span class="brand-accent">Library</span>
-                <small>PERSONAL KNOWLEDGE BASE</small>
-            </span>
-        </a>
 
-        <button class="menu-toggle" type="button"
-                aria-label="Toggle navigation" aria-expanded="false">
-            <span></span>
-            <span></span>
-            <span></span>
-        </button>
+<!DOCTYPE html>
+<html lang="en">
 
-        <div class="nav-links">
-            <a href="../index.html">Home</a>
-            <a href="../index.html#learning-path">Learning Path</a>
-            <a href="../lessons/Fundamentals_of_HTML.html">HTML</a>
-            <a href="../lessons/Fundamentals_of_CSS.html">CSS</a>
-            <a class="nav-cta" href="../index.html#learning-path">All Chapters ↗</a>
-        </div>
-    </nav>
-</header><main><header class="lesson-hero"><div class="section-shell"><p class="breadcrumb"><a href="../index.html">Home</a> / Learning Path / Improved Styling with CSS</p><p class="eyebrow">CHAPTER 06 · IMPROVED STYLING · 40% IN SCREENSHOT</p><h1>Improved Styling with CSS</h1><p>Build polished interfaces using color, typography, spacing, layout systems, and transitions.</p></div></header>
-<div class="section-shell lesson-layout"><article class="lesson-content"><section class="lesson-section reveal" id="colors"><h2>Colors and backgrounds</h2><div class="code-block"><button class="code-copy" type="button">Copy code</button><pre><code>.hero {
-  color: #f8fafc;
-  background-color: #172554;
-  background-image: linear-gradient(135deg, #172554, #4c1d95);
-}</code></pre></div><p>Warna CSS dapat ditulis dengan nama, HEX, RGB, atau HSL. Pastikan kontras teks dan background cukup.</p></section><section class="lesson-section reveal" id="typography"><h2>Typography</h2><div class="code-block"><button class="code-copy" type="button">Copy code</button><pre><code>body {
-  font-family: Arial, sans-serif;
-  font-size: 16px;
-  line-height: 1.6;
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="description"
+        content="Detailed CSS learning documentation covering colors, typography, links, buttons, navigation, wireframing, and design systems."
+    >
+
+    <title>Improved Styling with CSS | DevLibrary</title>
+
+    <link rel="stylesheet" href="../assets/css/style.css">
+
+    <script src="../assets/js/app.js" defer></script>
+</head>
+
+<body id="top">
+
+    <!-- =========================
+         HEADER & NAVIGATION
+    ========================== -->
+
+    <header class="site-header">
+
+        <nav class="navbar section-shell" aria-label="Main navigation">
+
+            <a class="brand" href="../index.html">
+
+                <span class="brand-mark">D</span>
+
+                <span>
+                    Dev<span class="brand-accent">Library</span>
+                    <small>PERSONAL KNOWLEDGE BASE</small>
+                </span>
+
+            </a>
+
+            <button
+                class="menu-toggle"
+                type="button"
+                aria-label="Toggle navigation"
+                aria-expanded="false"
+            >
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <div class="nav-links">
+
+                <a href="../index.html">Home</a>
+
+                <a href="../index.html#learning-path">
+                    Learning Path
+                </a>
+
+                <a href="Fundamentals_of_HTML.html">HTML</a>
+
+                <a href="Fundamentals_of_CSS.html">CSS</a>
+
+                <a
+                    class="nav-cta"
+                    href="../index.html#learning-path"
+                >
+                    All Chapters ↗
+                </a>
+
+            </div>
+
+        </nav>
+
+    </header>
+
+
+    <!-- =========================
+         LESSON HERO
+    ========================== -->
+
+    <main>
+
+        <header class="lesson-hero">
+
+            <div class="section-shell">
+
+                <p class="breadcrumb">
+                    <a href="../index.html">Home</a>
+                    /
+                    <a href="../index.html#learning-path">
+                        Learning Path
+                    </a>
+                    /
+                    Improved Styling with CSS
+                </p>
+
+                <p class="eyebrow">
+                    CHAPTER 06 · IMPROVED STYLING WITH CSS
+                </p>
+
+                <h1>Improved Styling with CSS</h1>
+
+                <p>
+                    Learn how to create visually appealing,
+                    consistent, and user-friendly websites
+                    using CSS colors, typography, spacing,
+                    navigation, buttons, and design systems.
+                </p>
+
+            </div>
+
+        </header>
+
+
+        <div class="section-shell lesson-layout">
+
+            <article class="lesson-content">
+
+
+                <!-- =========================
+                     01. INTRODUCTION
+                ========================== -->
+
+                <section
+                    class="lesson-section reveal"
+                    id="introduction"
+                >
+
+                    <p class="eyebrow">
+                        LESSON 01
+                    </p>
+
+                    <h2>
+                        Introduction: Improved Styling with CSS
+                    </h2>
+
+                    <p>
+                        Pada tahap sebelumnya, kita sudah mempelajari
+                        bagaimana CSS digunakan untuk memberikan
+                        tampilan pada dokumen HTML.
+                    </p>
+
+                    <p>
+                        Pada materi ini, kita akan mempelajari
+                        bagaimana meningkatkan kualitas visual
+                        website agar terlihat lebih profesional,
+                        konsisten, dan mudah digunakan.
+                    </p>
+
+                    <h3>What is Visual Styling?</h3>
+
+                    <p>
+                        <strong>Visual styling</strong> adalah proses
+                        mengatur tampilan elemen website menggunakan
+                        CSS. Hal ini meliputi warna, ukuran tulisan,
+                        jarak antar elemen, bentuk tombol,
+                        background, dan layout.
+                    </p>
+
+                    <div class="info-box">
+
+                        <strong>Remember:</strong>
+
+                        HTML menentukan struktur dan makna konten,
+                        sedangkan CSS mengatur bagaimana konten
+                        tersebut ditampilkan kepada pengguna.
+
+                    </div>
+
+
+                    <h3>Three Important Design Principles</h3>
+
+                    <div class="lesson-table-wrap">
+
+                        <table class="lesson-table">
+
+                            <thead>
+                                <tr>
+                                    <th>Principle</th>
+                                    <th>Meaning</th>
+                                    <th>Impact</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+
+                                <tr>
+                                    <td>Consistency</td>
+                                    <td>
+                                        Menggunakan gaya visual
+                                        yang konsisten.
+                                    </td>
+                                    <td>
+                                        Website terasa lebih
+                                        terorganisasi.
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td>Hierarchy</td>
+                                    <td>
+                                        Mengatur tingkat kepentingan
+                                        elemen visual.
+                                    </td>
+                                    <td>
+                                        Pengguna lebih mudah
+                                        menemukan informasi.
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td>Readability</td>
+                                    <td>
+                                        Membuat konten mudah dibaca.
+                                    </td>
+                                    <td>
+                                        Meningkatkan kenyamanan
+                                        membaca.
+                                    </td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                    <h3>Example: Basic Styling vs Improved Styling</h3>
+
+                    <div class="example-card">
+
+                        <h4>Before: Basic Styling</h4>
+
+                        <div class="code-block">
+
+                            <pre><code>h1 {
+    color: black;
 }
-h1 {
-  font-size: 2.5rem;
-  font-weight: 700;
-  letter-spacing: -0.03em;
-}</code></pre></div><p>Tipografi memengaruhi keterbacaan dan hierarki visual. Gunakan skala ukuran konsisten.</p></section><section class="lesson-section reveal" id="spacing"><h2>Spacing, borders, and shadows</h2><div class="code-block"><button class="code-copy" type="button">Copy code</button><pre><code>.card {
-  margin: 24px auto;
-  padding: 24px;
-  border: 1px solid #334155;
-  border-radius: 14px;
-  box-shadow: 0 12px 30px rgba(0, 0, 0, .18);
-}</code></pre></div><p>Margin adalah ruang luar; padding adalah ruang dalam. Border radius membulatkan sudut; box shadow memberi bayangan.</p></section><section class="lesson-section reveal" id="flexbox"><h2>Flexbox</h2><div class="code-block"><button class="code-copy" type="button">Copy code</button><pre><code>.navbar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 1rem;
-  flex-wrap: wrap;
-}</code></pre></div><p>Flexbox adalah layout satu dimensi. justify-content mengatur main axis, align-items mengatur cross axis.</p></section><section class="lesson-section reveal" id="grid"><h2>CSS Grid</h2><div class="code-block"><button class="code-copy" type="button">Copy code</button><pre><code>.card-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1.25rem;
-}</code></pre></div><p>Grid cocok untuk layout dua dimensi yang mengatur baris dan kolom.</p></section><section class="lesson-section reveal" id="transitions"><h2>Transitions and hover states</h2><div class="code-block"><button class="code-copy" type="button">Copy code</button><pre><code>.button {
-  transition: transform 180ms ease, background 180ms ease;
+
+p {
+    font-size: 16px;
 }
+
+button {
+    background: blue;
+}</code></pre>
+
+                        </div>
+
+                        <h4>After: Improved Styling</h4>
+
+                        <div class="code-block">
+
+                            <pre><code>h1 {
+    color: #172554;
+    font-size: 2.5rem;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+p {
+    color: #475569;
+    font-size: 1rem;
+    line-height: 1.7;
+}
+
+button {
+    background-color: #6d5dfc;
+    color: white;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+}</code></pre>
+
+                        </div>
+
+                        <p>
+                            Hasilnya adalah tampilan yang lebih
+                            terstruktur, memiliki hierarki visual,
+                            dan lebih nyaman digunakan.
+                        </p>
+
+                    </div>
+
+                </section>
+
+
+                <!-- =========================
+                     02. COLORS
+                ========================== -->
+
+                <section
+                    class="lesson-section reveal"
+                    id="colors"
+                >
+
+                    <p class="eyebrow">
+                        LESSON 02
+                    </p>
+
+                    <h2>Learn CSS: Colors</h2>
+
+                    <p>
+                        CSS Colors digunakan untuk mengatur warna
+                        teks, background, border, dan berbagai
+                        elemen visual lainnya.
+                    </p>
+
+                    <p>
+                        Pemilihan warna yang tepat membantu
+                        membangun identitas visual website,
+                        meningkatkan keterbacaan, dan
+                        memberikan pengalaman pengguna yang baik.
+                    </p>
+
+
+                    <h3>1. Named Colors</h3>
+
+                    <p>
+                        Named colors adalah warna yang ditulis
+                        menggunakan nama yang sudah dikenali CSS.
+                    </p>
+
+                    <div class="code-block">
+
+                        <pre><code>.heading {
+    color: crimson;
+}
+
+.container {
+    background-color: lightblue;
+}
+
+.card {
+    border-color: gray;
+}</code></pre>
+
+                    </div>
+
+                    <p>
+                        Contoh nama warna lainnya adalah
+                        <code>red</code>, <code>blue</code>,
+                        <code>green</code>, <code>black</code>,
+                        dan <code>rebeccapurple</code>.
+                    </p>
+
+
+                    <h3>2. HEX Color</h3>
+
+                    <p>
+                        HEX adalah format warna yang menggunakan
+                        kombinasi angka dan huruf hexadecimal.
+                    </p>
+
+                    <p>
+                        Format umumnya:
+                    </p>
+
+                    <div class="code-block">
+
+                        <pre><code>#RRGGBB</code></pre>
+
+                    </div>
+
+                    <div class="lesson-table-wrap">
+
+                        <table class="lesson-table">
+
+                            <thead>
+                                <tr>
+                                    <th>Component</th>
+                                    <th>Meaning</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                <tr>
+                                    <td>RR</td>
+                                    <td>Red intensity</td>
+                                </tr>
+
+                                <tr>
+                                    <td>GG</td>
+                                    <td>Green intensity</td>
+                                </tr>
+
+                                <tr>
+                                    <td>BB</td>
+                                    <td>Blue intensity</td>
+                                </tr>
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                    <div class="code-block">
+
+                        <pre><code>.primary {
+    color: #ff0000;
+}
+
+.secondary {
+    color: #0000ff;
+}
+
+.background {
+    background-color: #f1f5f9;
+}</code></pre>
+
+                    </div>
+
+                    <p>
+                        Contoh nilai HEX:
+                    </p>
+
+                    <div class="lesson-table-wrap">
+
+                        <table class="lesson-table">
+
+                            <thead>
+                                <tr>
+                                    <th>HEX</th>
+                                    <th>Color</th>
+                                    <th>Common Usage</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+
+                                <tr>
+                                    <td><code>#000000</code></td>
+                                    <td>Black</td>
+                                    <td>Dark text</td>
+                                </tr>
+
+                                <tr>
+                                    <td><code>#ffffff</code></td>
+                                    <td>White</td>
+                                    <td>Background</td>
+                                </tr>
+
+                                <tr>
+                                    <td><code>#ef4444</code></td>
+                                    <td>Red</td>
+                                    <td>Error message</td>
+                                </tr>
+
+                                <tr>
+                                    <td><code>#22c55e</code></td>
+                                    <td>Green</td>
+                                    <td>Success message</td>
+                                </tr>
+
+                                <tr>
+                                    <td><code>#3b82f6</code></td>
+                                    <td>Blue</td>
+                                    <td>Primary action</td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+
+                    <h3>3. RGB and RGBA</h3>
+
+                    <p>
+                        RGB merupakan singkatan dari
+                        <strong>Red, Green, Blue</strong>.
+                        Setiap channel memiliki rentang nilai
+                        dari 0 sampai 255.
+                    </p>
+
+                    <div class="code-block">
+
+                        <pre><code>.box {
+    background-color: rgb(59, 130, 246);
+}
+
+.overlay {
+    background-color: rgba(0, 0, 0, 0.5);
+}</code></pre>
+
+                    </div>
+
+                    <p>
+                        RGBA menambahkan channel Alpha yang
+                        digunakan untuk mengatur transparansi.
+                        Nilai alpha berkisar dari 0 sampai 1.
+                    </p>
+
+                    <ul>
+                        <li><code>0</code> = transparan.</li>
+                        <li><code>0.5</code> = 50% opacity.</li>
+                        <li><code>1</code> = sepenuhnya solid.</li>
+                    </ul>
+
+
+                    <h3>4. HSL and HSLA</h3>
+
+                    <p>
+                        HSL merupakan singkatan dari
+                        <strong>Hue, Saturation, Lightness</strong>.
+                    </p>
+
+                    <ul>
+                        <li>
+                            <strong>Hue:</strong>
+                            Jenis warna, dinyatakan dalam derajat
+                            dari 0 sampai 360.
+                        </li>
+
+                        <li>
+                            <strong>Saturation:</strong>
+                            Intensitas atau kejenuhan warna.
+                        </li>
+
+                        <li>
+                            <strong>Lightness:</strong>
+                            Tingkat kecerahan warna.
+                        </li>
+                    </ul>
+
+                    <div class="code-block">
+
+                        <pre><code>.primary-button {
+    background-color: hsl(250, 80%, 60%);
+}
+
+.transparent-button {
+    background-color: hsla(250, 80%, 60%, 0.5);
+}</code></pre>
+
+                    </div>
+
+
+                    <h3>5. Background Properties</h3>
+
+                    <p>
+                        CSS menyediakan beberapa properti
+                        untuk mengatur background sebuah elemen.
+                    </p>
+
+                    <div class="code-block">
+
+                        <pre><code>.hero {
+    background-color: #172554;
+
+    background-image:
+        linear-gradient(
+            135deg,
+            #172554,
+            #6d28d9
+        );
+
+    background-repeat: no-repeat;
+
+    background-position: center;
+
+    background-size: cover;
+}</code></pre>
+
+                    </div>
+
+                    <div class="lesson-table-wrap">
+
+                        <table class="lesson-table">
+
+                            <thead>
+                                <tr>
+                                    <th>Property</th>
+                                    <th>Function</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                <tr>
+                                    <td><code>background-color</code></td>
+                                    <td>Mengatur warna background.</td>
+                                </tr>
+
+                                <tr>
+                                    <td><code>background-image</code></td>
+                                    <td>Menambahkan gambar atau gradient.</td>
+                                </tr>
+
+                                <tr>
+                                    <td><code>background-size</code></td>
+                                    <td>Mengatur ukuran background.</td>
+                                </tr>
+
+                                <tr>
+                                    <td><code>background-position</code></td>
+                                    <td>Mengatur posisi background.</td>
+                                </tr>
+
+                                <tr>
+                                    <td><code>background-repeat</code></td>
+                                    <td>Mengatur pengulangan background.</td>
+                                </tr>
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+
+                    <h3>6. Color Contrast</h3>
+
+                    <p>
+                        Color contrast adalah perbedaan tingkat
+                        warna antara dua elemen, misalnya teks
+                        dengan background.
+                    </p>
+
+                    <div class="example-card">
+
+                        <h4>Low Contrast</h4>
+
+                        <div class="code-block">
+
+                            <pre><code>.text {
+    color: #d1d5db;
+    background-color: #e5e7eb;
+}</code></pre>
+
+                        </div>
+
+                        <p>
+                            Kedua warna terlalu mirip sehingga
+                            tulisan sulit dibaca.
+                        </p>
+
+                        <h4>Better Contrast</h4>
+
+                        <div class="code-block">
+
+                            <pre><code>.text {
+    color: #172554;
+    background-color: #ffffff;
+}</code></pre>
+
+                        </div>
+
+                        <p>
+                            Perbedaan warna lebih jelas sehingga
+                            meningkatkan readability.
+                        </p>
+
+                    </div>
+
+                    <div class="info-box">
+
+                        <strong>Remember:</strong>
+
+                        Jangan memilih warna hanya karena terlihat
+                        menarik. Pastikan teks tetap mudah dibaca.
+                        Untuk teks normal, WCAG umumnya
+                        merekomendasikan rasio kontras minimal 4.5:1.
+
+                    </div>
+
+                </section>
+
+
+                <!-- =========================
+                     03. TYPOGRAPHY
+                ========================== -->
+
+                <section
+                    class="lesson-section reveal"
+                    id="typography"
+                >
+
+                    <p class="eyebrow">
+                        LESSON 03
+                    </p>
+
+                    <h2>Learn CSS: Typography</h2>
+
+                    <p>
+                        Typography adalah seni dan teknik mengatur
+                        tampilan tulisan agar informasi mudah dibaca,
+                        dipahami, dan memiliki hierarki visual.
+                    </p>
+
+                    <p>
+                        Dalam web development, typography sangat
+                        penting karena sebagian besar informasi
+                        website disampaikan melalui teks.
+                    </p>
+
+
+                    <h3>1. Font Family</h3>
+
+                    <p>
+                        Properti <code>font-family</code> digunakan
+                        untuk menentukan jenis huruf yang digunakan.
+                    </p>
+
+                    <div class="code-block">
+
+                        <pre><code>body {
+    font-family: Arial, sans-serif;
+}
+
+.heading {
+    font-family: Georgia, serif;
+}
+
+.code {
+    font-family: "Courier New", monospace;
+}</code></pre>
+
+                    </div>
+
+                    <p>
+                        Tiga kategori font yang sering digunakan:
+                    </p>
+
+                    <ul>
+                        <li>
+                            <strong>Serif:</strong>
+                            Huruf memiliki detail kecil di ujung
+                            karakter. Contoh: Georgia.
+                        </li>
+
+                        <li>
+                            <strong>Sans-serif:</strong>
+                            Tidak memiliki detail tersebut.
+                            Contoh: Arial.
+                        </li>
+
+                        <li>
+                            <strong>Monospace:</strong>
+                            Setiap karakter memiliki lebar yang sama.
+                            Contoh: Courier New.
+                        </li>
+                    </ul>
+
+
+                    <h3>2. Font Size</h3>
+
+                    <p>
+                        <code>font-size</code> menentukan ukuran
+                        tulisan.
+                    </p>
+
+                    <div class="code-block">
+
+                        <pre><code>h1 {
+    font-size: 40px;
+}
+
+h2 {
+    font-size: 2rem;
+}
+
+p {
+    font-size: 1rem;
+}
+
+small {
+    font-size: 0.875rem;
+}</code></pre>
+
+                    </div>
+
+                    <p>
+                        Beberapa unit ukuran yang sering digunakan:
+                    </p>
+
+                    <div class="lesson-table-wrap">
+
+                        <table class="lesson-table">
+
+                            <thead>
+                                <tr>
+                                    <th>Unit</th>
+                                    <th>Meaning</th>
+                                    <th>Example</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                <tr>
+                                    <td>px</td>
+                                    <td>Pixel</td>
+                                    <td>16px</td>
+                                </tr>
+
+                                <tr>
+                                    <td>em</td>
+                                    <td>Relative to inherited font size.</td>
+                                    <td>1.5em</td>
+                                </tr>
+
+                                <tr>
+                                    <td>rem</td>
+                                    <td>Relative to root font size.</td>
+                                    <td>2rem</td>
+                                </tr>
+
+                                <tr>
+                                    <td>%</td>
+                                    <td>Percentage-based sizing.</td>
+                                    <td>120%</td>
+                                </tr>
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+
+                    <h3>3. Font Weight</h3>
+
+                    <p>
+                        <code>font-weight</code> digunakan untuk
+                        menentukan ketebalan tulisan.
+                    </p>
+
+                    <div class="code-block">
+
+                        <pre><code>.normal {
+    font-weight: 400;
+}
+
+.medium {
+    font-weight: 500;
+}
+
+.bold {
+    font-weight: 700;
+}
+
+.extra-bold {
+    font-weight: 800;
+}</code></pre>
+
+                    </div>
+
+
+                    <h3>4. Line Height</h3>
+
+                    <p>
+                        <code>line-height</code> mengatur jarak
+                        vertikal antarbaris teks.
+                    </p>
+
+                    <div class="example-card">
+
+                        <h4>Before: Tight Line Height</h4>
+
+                        <div class="code-block">
+
+                            <pre><code>p {
+    line-height: 1;
+}</code></pre>
+
+                        </div>
+
+                        <p>
+                            Baris tulisan terasa terlalu rapat,
+                            terutama pada paragraf panjang.
+                        </p>
+
+                        <h4>After: Comfortable Line Height</h4>
+
+                        <div class="code-block">
+
+                            <pre><code>p {
+    line-height: 1.7;
+}</code></pre>
+
+                        </div>
+
+                        <p>
+                            Jarak antarbaris lebih nyaman
+                            untuk membaca.
+                        </p>
+
+                    </div>
+
+
+                    <h3>5. Letter Spacing</h3>
+
+                    <p>
+                        <code>letter-spacing</code> mengatur jarak
+                        horizontal antara karakter.
+                    </p>
+
+                    <div class="code-block">
+
+                        <pre><code>.eyebrow {
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+}
+
+.heading {
+    letter-spacing: -0.03em;
+}</code></pre>
+
+                    </div>
+
+
+                    <h3>6. Text Alignment</h3>
+
+                    <p>
+                        <code>text-align</code> digunakan untuk
+                        mengatur perataan teks.
+                    </p>
+
+                    <div class="code-block">
+
+                        <pre><code>.left {
+    text-align: left;
+}
+
+.center {
+    text-align: center;
+}
+
+.right {
+    text-align: right;
+}
+
+.justified {
+    text-align: justify;
+}</code></pre>
+
+                    </div>
+
+
+                    <h3>7. Text Decoration and Transform</h3>
+
+                    <div class="code-block">
+
+                        <pre><code>a {
+    text-decoration: none;
+}
+
+.underline {
+    text-decoration: underline;
+}
+
+.uppercase {
+    text-transform: uppercase;
+}
+
+.capitalize {
+    text-transform: capitalize;
+}</code></pre>
+
+                    </div>
+
+                    <h3>Typography Hierarchy</h3>
+
+                    <p>
+                        Hierarki tipografi membantu pembaca
+                        mengetahui mana judul utama, subjudul,
+                        dan informasi pendukung.
+                    </p>
+
+                    <div class="code-block">
+
+                        <pre><code>h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+}
+
+h2 {
+    font-size: 2rem;
+    font-weight: 600;
+}
+
+h3 {
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+p {
+    font-size: 1rem;
+    line-height: 1.7;
+}</code></pre>
+
+                    </div>
+
+                    <div class="info-box">
+
+                        <strong>Remember:</strong>
+
+                        Typography bukan hanya tentang memilih font.
+                        Ukuran, ketebalan, jarak, dan perataan teks
+                        bekerja bersama membangun pengalaman membaca.
+
+                    </div>
+
+                </section>
+
+
+                <!-- =========================
+                     04. CHEAT SHEET PROJECT
+                ========================== -->
+
+                <section
+                    class="lesson-section reveal"
+                    id="cheat-sheet"
+                >
+
+                    <p class="eyebrow">
+                        LESSON 04 · CHALLENGE PROJECT
+                    </p>
+
+                    <h2>
+                        Build Your Own Cheat Sheet
+                    </h2>
+
+                    <p>
+                        Dalam project ini, kita diminta membuat
+                        sebuah website yang berfungsi sebagai
+                        referensi atau catatan teknis untuk
+                        membantu proses pengembangan website.
+                    </p>
+
+                    <h3>What is a Cheat Sheet?</h3>
+
+                    <p>
+                        Cheat sheet adalah ringkasan informasi
+                        yang disusun agar seseorang dapat
+                        menemukan syntax, perintah, atau konsep
+                        tertentu dengan cepat.
+                    </p>
+
+                    <h3>Project Requirements</h3>
+
+                    <ol>
+                        <li>
+                            Mendokumentasikan minimal satu topik HTML
+                            atau CSS.
+                        </li>
+
+                        <li>
+                            Menggunakan HTML table untuk
+                            menampilkan dokumentasi.
+                        </li>
+
+                        <li>
+                            Menggunakan custom color scheme.
+                        </li>
+
+                        <li>
+                            Memberikan styling khusus pada
+                            potongan kode.
+                        </li>
+
+                        <li>
+                            Menggunakan monospace font untuk kode.
+                        </li>
+                    </ol>
+
+
+                    <h3>Example: HTML Cheat Sheet</h3>
+
+                    <div class="code-block">
+
+                        <pre><code>&lt;table&gt;
+    &lt;thead&gt;
+        &lt;tr&gt;
+            &lt;th&gt;HTML Tag&lt;/th&gt;
+            &lt;th&gt;Purpose&lt;/th&gt;
+        &lt;/tr&gt;
+    &lt;/thead&gt;
+
+    &lt;tbody&gt;
+        &lt;tr&gt;
+            &lt;td&gt;&amp;lt;h1&amp;gt;&lt;/td&gt;
+            &lt;td&gt;Main heading&lt;/td&gt;
+        &lt;/tr&gt;
+    &lt;/tbody&gt;
+&lt;/table&gt;</code></pre>
+
+                    </div>
+
+
+                    <h3>Styling the Cheat Sheet</h3>
+
+                    <div class="code-block">
+
+                        <pre><code>.cheat-sheet {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.cheat-sheet th,
+.cheat-sheet td {
+    padding: 14px;
+    border: 1px solid #334155;
+}
+
+.cheat-sheet code {
+    font-family: monospace;
+    background-color: #e2e8f0;
+    padding: 4px 8px;
+    border-radius: 4px;
+}</code></pre>
+
+                    </div>
+
+
+                    <h3>Important HTML Entities</h3>
+
+                    <div class="lesson-table-wrap">
+
+                        <table class="lesson-table">
+
+                            <thead>
+                                <tr>
+                                    <th>Entity</th>
+                                    <th>Rendered Character</th>
+                                    <th>Purpose</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                <tr>
+                                    <td><code>&amp;lt;</code></td>
+                                    <td>&lt;</td>
+                                    <td>Less-than symbol</td>
+                                </tr>
+
+                                <tr>
+                                    <td><code>&amp;gt;</code></td>
+                                    <td>&gt;</td>
+                                    <td>Greater-than symbol</td>
+                                </tr>
+
+                                <tr>
+                                    <td><code>&amp;amp;</code></td>
+                                    <td>&amp;</td>
+                                    <td>Ampersand</td>
+                                </tr>
+
+                                <tr>
+                                    <td><code>&amp;quot;</code></td>
+                                    <td>"</td>
+                                    <td>Quotation mark</td>
+                                </tr>
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                    <div class="info-box">
+
+                        <strong>Project connection:</strong>
+
+                        DevLibrary sendiri merupakan penerapan
+                        konsep cheat sheet yang lebih luas.
+                        Kita mengumpulkan dokumentasi,
+                        contoh syntax, dan penjelasan
+                        dalam satu tempat.
+
+                    </div>
+
+                </section>
+
+
+                <!-- =========================
+                     05. LINKS AND BUTTONS
+                ========================== -->
+
+                <section
+                    class="lesson-section reveal"
+                    id="links-buttons"
+                >
+
+                    <p class="eyebrow">
+                        LESSON 05
+                    </p>
+
+                    <h2>Learn Links and Buttons</h2>
+
+                    <p>
+                        Links dan buttons merupakan elemen
+                        interaktif yang sangat penting dalam website.
+                        Keduanya terlihat mirip, tetapi mempunyai
+                        fungsi yang berbeda.
+                    </p>
+
+
+                    <h3>1. HTML Anchor Element</h3>
+
+                    <p>
+                        Anchor element <code>&lt;a&gt;</code>
+                        digunakan untuk menghubungkan satu halaman
+                        dengan halaman lain atau menuju bagian
+                        tertentu dalam halaman yang sama.
+                    </p>
+
+                    <div class="code-block">
+
+                        <pre><code>&lt;a href="about.html"&gt;
+    About Us
+&lt;/a&gt;
+
+&lt;a href="https://example.com"&gt;
+    Visit Website
+&lt;/a&gt;
+
+&lt;a href="#contact"&gt;
+    Go to Contact
+&lt;/a&gt;</code></pre>
+
+                    </div>
+
+                    <h3>2. The href Attribute</h3>
+
+                    <p>
+                        <code>href</code> merupakan singkatan dari
+                        Hypertext Reference. Attribute ini
+                        menentukan tujuan sebuah link.
+                    </p>
+
+                    <div class="code-block">
+
+                        <pre><code>&lt;a href="https://example.com"&gt;
+    Open Website
+&lt;/a&gt;</code></pre>
+
+                    </div>
+
+                    <h3>3. Opening Links in a New Tab</h3>
+
+                    <p>
+                        Attribute <code>target="_blank"</code>
+                        membuka link pada tab browser baru.
+                    </p>
+
+                    <div class="code-block">
+
+                        <pre><code>&lt;a
+    href="https://example.com"
+    target="_blank"
+    rel="noopener noreferrer"
+&gt;
+    Open External Website
+&lt;/a&gt;</code></pre>
+
+                    </div>
+
+                    <p>
+                        <code>rel="noopener noreferrer"</code>
+                        membantu membatasi akses halaman baru
+                        terhadap halaman asal dan menghindari
+                        pengiriman informasi referrer.
+                    </p>
+
+
+                    <h3>4. Styling Links</h3>
+
+                    <p>
+                        CSS pseudo-class dapat digunakan untuk
+                        mengubah tampilan link berdasarkan
+                        keadaan interaksinya.
+                    </p>
+
+                    <div class="code-block">
+
+                        <pre><code>a {
+    color: #6d5dfc;
+    text-decoration: none;
+}
+
+a:hover {
+    color: #4c1d95;
+    text-decoration: underline;
+}
+
+a:visited {
+    color: #8b5cf6;
+}
+
+a:focus-visible {
+    outline: 2px solid #6d5dfc;
+    outline-offset: 4px;
+}</code></pre>
+
+                    </div>
+
+                    <div class="lesson-table-wrap">
+
+                        <table class="lesson-table">
+
+                            <thead>
+                                <tr>
+                                    <th>Pseudo-class</th>
+                                    <th>Meaning</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                <tr>
+                                    <td><code>:hover</code></td>
+                                    <td>Pointer berada di atas elemen.</td>
+                                </tr>
+
+                                <tr>
+                                    <td><code>:active</code></td>
+                                    <td>Elemen sedang diaktifkan.</td>
+                                </tr>
+
+                                <tr>
+                                    <td><code>:visited</code></td>
+                                    <td>Link sudah pernah dikunjungi.</td>
+                                </tr>
+
+                                <tr>
+                                    <td><code>:focus-visible</code></td>
+                                    <td>Elemen sedang memiliki focus yang terlihat.</td>
+                                </tr>
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+
+                    <h3>5. HTML Button Element</h3>
+
+                    <p>
+                        Button digunakan untuk menjalankan
+                        suatu tindakan, bukan untuk berpindah
+                        ke halaman lain.
+                    </p>
+
+                    <div class="code-block">
+
+                        <pre><code>&lt;button type="button"&gt;
+    Click Me
+&lt;/button&gt;
+
+&lt;button type="submit"&gt;
+    Submit Form
+&lt;/button&gt;</code></pre>
+
+                    </div>
+
+
+                    <h3>6. Styling Buttons</h3>
+
+                    <div class="code-block">
+
+                        <pre><code>.button {
+    padding: 12px 24px;
+
+    color: white;
+    background-color: #6d5dfc;
+
+    border: none;
+    border-radius: 8px;
+
+    font-size: 1rem;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.2s ease,
+        transform 0.2s ease;
+}
+
 .button:hover {
-  transform: translateY(-2px);
-  background: rebeccapurple;
-}</code></pre></div><p>Transition membuat perubahan style lebih halus. :hover berlaku ketika pointer berada di atas elemen.</p></section><nav class="chapter-nav"><span></span><a href="../index.html#learning-path">Back to learning path →</a></nav></article><aside class="lesson-aside"><h3>ON THIS PAGE</h3><nav><a href="#colors">Colors and backgrounds</a><a href="#typography">Typography</a><a href="#spacing">Spacing, borders, shadows</a><a href="#flexbox">Flexbox</a><a href="#grid">CSS Grid</a><a href="#transitions">Transitions and hover</a></nav></aside></div></main><footer class="site-footer">
-    <div class="section-shell footer-inner">
-        <a class="brand" href="../index.html">
-            <span class="brand-mark">D</span>
+    background-color: #4c1d95;
+    transform: translateY(-2px);
+}
+
+.button:active {
+    transform: translateY(0);
+}</code></pre>
+
+                    </div>
+
+
+                    <h3>7. Link vs Button</h3>
+
+                    <div class="lesson-table-wrap">
+
+                        <table class="lesson-table">
+
+                            <thead>
+                                <tr>
+                                    <th>Element</th>
+                                    <th>Primary Purpose</th>
+                                    <th>Example</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                <tr>
+                                    <td><code>&lt;a&gt;</code></td>
+                                    <td>Navigation</td>
+                                    <td>Open another page.</td>
+                                </tr>
+
+                                <tr>
+                                    <td><code>&lt;button&gt;</code></td>
+                                    <td>Action</td>
+                                    <td>Submit a form.</td>
+                                </tr>
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                    <div class="info-box">
+
+                        <strong>Remember:</strong>
+
+                        Gunakan anchor ketika pengguna berpindah
+                        ke suatu tujuan. Gunakan button ketika
+                        pengguna melakukan suatu tindakan.
+
+                    </div>
+
+                </section>
+
+
+                <!-- =========================
+                     06. SECONDARY NAVIGATION
+                ========================== -->
+
+                <section
+                    class="lesson-section reveal"
+                    id="secondary-navigation"
+                >
+
+                    <p class="eyebrow">
+                        LESSON 06
+                    </p>
+
+                    <h2>Learn Secondary Navigation</h2>
+
+                    <p>
+                        Secondary navigation adalah navigasi
+                        tambahan yang membantu pengguna
+                        menemukan bagian tertentu dari website.
+                    </p>
+
+                    <p>
+                        Berbeda dengan primary navigation yang
+                        biasanya menunjukkan halaman utama,
+                        secondary navigation memberikan akses
+                        ke subhalaman atau bagian yang lebih spesifik.
+                    </p>
+
+
+                    <h3>1. Primary Navigation</h3>
+
+                    <p>
+                        Primary navigation merupakan navigasi
+                        utama website.
+                    </p>
+
+                    <div class="code-block">
+
+                        <pre><code>&lt;nav aria-label="Main navigation"&gt;
+    &lt;a href="index.html"&gt;Home&lt;/a&gt;
+    &lt;a href="about.html"&gt;About&lt;/a&gt;
+    &lt;a href="services.html"&gt;Services&lt;/a&gt;
+&lt;/nav&gt;</code></pre>
+
+                    </div>
+
+
+                    <h3>2. Breadcrumb Navigation</h3>
+
+                    <p>
+                        Breadcrumb menunjukkan posisi pengguna
+                        dalam struktur website.
+                    </p>
+
+                    <p>
+                        Contoh:
+                    </p>
+
+                    <div class="example-card">
+
+                        <p>
+                            Home / Products / Electronics / Laptop
+                        </p>
+
+                        <p>
+                            Pengguna dapat mengetahui bahwa
+                            halaman Laptop berada di dalam
+                            kategori Electronics.
+                        </p>
+
+                    </div>
+
+                    <div class="code-block">
+
+                        <pre><code>&lt;nav aria-label="Breadcrumb"&gt;
+    &lt;ol&gt;
+        &lt;li&gt;
+            &lt;a href="index.html"&gt;Home&lt;/a&gt;
+        &lt;/li&gt;
+
+        &lt;li&gt;
+            &lt;a href="products.html"&gt;Products&lt;/a&gt;
+        &lt;/li&gt;
+
+        &lt;li aria-current="page"&gt;
+            Laptop
+        &lt;/li&gt;
+    &lt;/ol&gt;
+&lt;/nav&gt;</code></pre>
+
+                    </div>
+
+
+                    <h3>3. Styling Breadcrumbs</h3>
+
+                    <div class="code-block">
+
+                        <pre><code>.breadcrumb ol {
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+    list-style: none;
+    padding: 0;
+}
+
+.breadcrumb li:not(:last-child)::after {
+    content: "/";
+    margin-left: 10px;
+    color: #94a3b8;
+}
+
+.breadcrumb a {
+    color: #64748b;
+    text-decoration: none;
+}
+
+.breadcrumb a:hover {
+    color: #6d5dfc;
+}</code></pre>
+
+                    </div>
+
+
+                    <h3>4. Other Secondary Navigation Types</h3>
+
+                    <div class="lesson-table-wrap">
+
+                        <table class="lesson-table">
+
+                            <thead>
+                                <tr>
+                                    <th>Type</th>
+                                    <th>Purpose</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                <tr>
+                                    <td>Breadcrumbs</td>
+                                    <td>Menunjukkan posisi halaman.</td>
+                                </tr>
+
+                                <tr>
+                                    <td>Sidebar Navigation</td>
+                                    <td>Navigasi tambahan di sisi halaman.</td>
+                                </tr>
+
+                                <tr>
+                                    <td>Tabs</td>
+                                    <td>Berpindah antarbagian konten.</td>
+                                </tr>
+
+                                <tr>
+                                    <td>Pagination</td>
+                                    <td>Berpindah antarhalaman hasil.</td>
+                                </tr>
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+
+                    <h3>5. When Should You Use Secondary Navigation?</h3>
+
+                    <ul>
+                        <li>
+                            Website memiliki banyak kategori.
+                        </li>
+
+                        <li>
+                            Pengguna membutuhkan navigasi
+                            tambahan untuk menemukan informasi.
+                        </li>
+
+                        <li>
+                            Struktur halaman memiliki beberapa
+                            tingkat atau hierarchy.
+                        </li>
+
+                        <li>
+                            Pengguna perlu mengetahui posisi
+                            mereka dalam website.
+                        </li>
+                    </ul>
+
+                    <div class="info-box">
+
+                        <strong>DevLibrary Example:</strong>
+
+                        Breadcrumb di setiap halaman chapter
+                        membantu pengguna kembali ke homepage
+                        atau learning path.
+
+                    </div>
+
+                </section>
+
+
+                <!-- =========================
+                     07. WIREFRAMING
+                ========================== -->
+
+                <section
+                    class="lesson-section reveal"
+                    id="wireframing"
+                >
+
+                    <p class="eyebrow">
+                        LESSON 07
+                    </p>
+
+                    <h2>Wireframing</h2>
+
+                    <p>
+                        Wireframing adalah proses membuat
+                        rancangan sederhana dari struktur
+                        dan layout sebuah halaman website
+                        sebelum masuk ke tahap visual design.
+                    </p>
+
+                    <p>
+                        Wireframe membantu developer dan designer
+                        menentukan posisi elemen, struktur konten,
+                        dan alur navigasi.
+                    </p>
+
+
+                    <h3>1. What is a Wireframe?</h3>
+
+                    <p>
+                        Wireframe dapat dianggap sebagai
+                        kerangka atau blueprint sebuah website.
+                    </p>
+
+                    <p>
+                        Fokus utamanya adalah layout dan fungsi,
+                        bukan warna atau dekorasi.
+                    </p>
+
+
+                    <h3>2. Low-Fidelity Wireframe</h3>
+
+                    <p>
+                        Low-fidelity wireframe merupakan
+                        rancangan sederhana yang biasanya
+                        hanya menggunakan kotak, garis,
+                        dan teks placeholder.
+                    </p>
+
+                    <div class="example-card">
+
+                        <h4>Basic Website Wireframe</h4>
+
+                        <div class="code-block">
+
+                            <pre><code>+----------------------------------+
+|              HEADER              |
++----------------------------------+
+|          NAVIGATION BAR          |
++----------------------------------+
+|                                  |
+|           HERO SECTION           |
+|                                  |
++----------------+-----------------+
+|                |                 |
+|   MAIN CONTENT |     SIDEBAR     |
+|                |                 |
++----------------+-----------------+
+|              FOOTER              |
++----------------------------------+</code></pre>
+
+                        </div>
+
+                    </div>
+
+
+                    <h3>3. High-Fidelity Wireframe</h3>
+
+                    <p>
+                        High-fidelity wireframe memiliki
+                        detail yang lebih mendekati tampilan
+                        akhir website.
+                    </p>
+
+                    <p>
+                        Biasanya sudah mencakup ukuran elemen,
+                        jarak, komponen, dan sebagian detail visual.
+                    </p>
+
+
+                    <h3>4. Wireframing Process</h3>
+
+                    <ol>
+                        <li>
+                            Tentukan tujuan website.
+                        </li>
+
+                        <li>
+                            Identifikasi kebutuhan pengguna.
+                        </li>
+
+                        <li>
+                            Susun informasi berdasarkan prioritas.
+                        </li>
+
+                        <li>
+                            Tentukan posisi elemen halaman.
+                        </li>
+
+                        <li>
+                            Evaluasi struktur dan navigasi.
+                        </li>
+
+                        <li>
+                            Lanjutkan ke visual design dan development.
+                        </li>
+                    </ol>
+
+
+                    <h3>5. Wireframe vs Final Website</h3>
+
+                    <div class="lesson-table-wrap">
+
+                        <table class="lesson-table">
+
+                            <thead>
+                                <tr>
+                                    <th>Wireframe</th>
+                                    <th>Final Website</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                <tr>
+                                    <td>Fokus pada struktur.</td>
+                                    <td>Fokus pada tampilan dan fungsi.</td>
+                                </tr>
+
+                                <tr>
+                                    <td>Warna sederhana.</td>
+                                    <td>Color scheme lengkap.</td>
+                                </tr>
+
+                                <tr>
+                                    <td>Placeholder content.</td>
+                                    <td>Konten sebenarnya.</td>
+                                </tr>
+
+                                <tr>
+                                    <td>Komponen dasar.</td>
+                                    <td>Komponen yang sudah distyling.</td>
+                                </tr>
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                    <div class="info-box">
+
+                        <strong>Remember:</strong>
+
+                        Wireframe membantu kita memikirkan
+                        struktur sebelum menghabiskan waktu
+                        untuk membuat desain visual.
+
+                    </div>
+
+                </section>
+
+
+                <!-- =========================
+                     08. DESIGN SYSTEM
+                ========================== -->
+
+                <section
+                    class="lesson-section reveal"
+                    id="design-system"
+                >
+
+                    <p class="eyebrow">
+                        LESSON 08 · CHALLENGE PROJECT
+                    </p>
+
+                    <h2>Build a Website Design System</h2>
+
+                    <p>
+                        Design system adalah kumpulan aturan,
+                        standar visual, dan komponen yang digunakan
+                        secara konsisten dalam sebuah produk digital.
+                    </p>
+
+                    <p>
+                        Tujuannya adalah membuat proses desain
+                        dan pengembangan lebih terorganisasi,
+                        konsisten, dan mudah dikembangkan.
+                    </p>
+
+
+                    <h3>1. What is a Design System?</h3>
+
+                    <p>
+                        Bayangkan sebuah website memiliki
+                        20 halaman. Jika setiap halaman
+                        menggunakan warna, ukuran tombol,
+                        dan font yang berbeda, website akan
+                        terlihat tidak konsisten.
+                    </p>
+
+                    <p>
+                        Design system membantu menyelesaikan
+                        masalah tersebut dengan menyediakan
+                        standar yang dapat digunakan kembali.
+                    </p>
+
+
+                    <h3>2. Color Palette</h3>
+
+                    <p>
+                        Color palette adalah kumpulan warna
+                        yang digunakan sebagai identitas visual
+                        sebuah website.
+                    </p>
+
+                    <div class="code-block">
+
+                        <pre><code>:root {
+    --color-primary: #6d5dfc;
+    --color-secondary: #172554;
+
+    --color-background: #f8fafc;
+    --color-surface: #ffffff;
+
+    --color-text: #0f172a;
+    --color-muted: #64748b;
+
+    --color-success: #22c55e;
+    --color-danger: #ef4444;
+}</code></pre>
+
+                    </div>
+
+
+                    <h3>3. Typography System</h3>
+
+                    <p>
+                        Typography system menentukan standar
+                        ukuran dan ketebalan tulisan.
+                    </p>
+
+                    <div class="code-block">
+
+                        <pre><code>:root {
+    --font-body: Arial, sans-serif;
+
+    --text-small: 0.875rem;
+    --text-base: 1rem;
+    --text-large: 1.25rem;
+
+    --heading-small: 1.5rem;
+    --heading-medium: 2rem;
+    --heading-large: 3rem;
+}
+
+body {
+    font-family: var(--font-body);
+    font-size: var(--text-base);
+}
+
+h1 {
+    font-size: var(--heading-large);
+}</code></pre>
+
+                    </div>
+
+
+                    <h3>4. Spacing System</h3>
+
+                    <p>
+                        Spacing system menetapkan ukuran
+                        jarak yang konsisten antar elemen.
+                    </p>
+
+                    <div class="code-block">
+
+                        <pre><code>:root {
+    --space-xs: 4px;
+    --space-sm: 8px;
+    --space-md: 16px;
+    --space-lg: 24px;
+    --space-xl: 32px;
+    --space-2xl: 48px;
+}
+
+.card {
+    padding: var(--space-lg);
+    margin-bottom: var(--space-xl);
+}</code></pre>
+
+                    </div>
+
+
+                    <h3>5. Reusable Components</h3>
+
+                    <p>
+                        Reusable components adalah elemen
+                        desain yang dapat digunakan kembali
+                        di berbagai bagian website.
+                    </p>
+
+                    <p>
+                        Contohnya:
+                    </p>
+
+                    <ul>
+                        <li>Buttons</li>
+                        <li>Cards</li>
+                        <li>Navigation bars</li>
+                        <li>Form inputs</li>
+                        <li>Alerts</li>
+                        <li>Badges</li>
+                    </ul>
+
+                    <div class="code-block">
+
+                        <pre><code>.button {
+    padding: 12px 24px;
+    border-radius: 8px;
+
+    background: var(--color-primary);
+    color: white;
+
+    font-weight: 600;
+}
+
+.card {
+    padding: var(--space-lg);
+
+    background: var(--color-surface);
+
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+}</code></pre>
+
+                    </div>
+
+
+                    <h3>6. CSS Variables</h3>
+
+                    <p>
+                        CSS Variables memungkinkan kita
+                        menyimpan nilai yang dapat digunakan
+                        kembali dalam stylesheet.
+                    </p>
+
+                    <div class="code-block">
+
+                        <pre><code>:root {
+    --primary-color: #6d5dfc;
+}
+
+button {
+    background-color: var(--primary-color);
+}
+
+a {
+    color: var(--primary-color);
+}</code></pre>
+
+                    </div>
+
+                    <p>
+                        Jika warna utama berubah, kita hanya
+                        perlu memperbarui satu variable.
+                    </p>
+
+
+                    <h3>7. Design System Project Structure</h3>
+
+                    <p>
+                        Contoh sederhana dokumentasi design system:
+                    </p>
+
+                    <div class="code-block">
+
+                        <pre><code>website-design-system/
+│
+├── index.html
+│
+├── styles.css
+│
+└── components/
+    ├── buttons.html
+    ├── cards.html
+    └── typography.html</code></pre>
+
+                    </div>
+
+
+                    <h3>8. Design System vs Style Guide</h3>
+
+                    <div class="lesson-table-wrap">
+
+                        <table class="lesson-table">
+
+                            <thead>
+                                <tr>
+                                    <th>Concept</th>
+                                    <th>Explanation</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+
+                                <tr>
+                                    <td>Style Guide</td>
+                                    <td>
+                                        Dokumentasi aturan visual,
+                                        seperti warna dan typography.
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td>Design System</td>
+                                    <td>
+                                        Sistem lebih luas yang
+                                        mencakup aturan, komponen,
+                                        dan pola penggunaan.
+                                    </td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+
+                    <h3>9. Benefits of Design Systems</h3>
+
+                    <ul>
+                        <li>Consistency across pages.</li>
+                        <li>Reusable components.</li>
+                        <li>Faster development workflow.</li>
+                        <li>Easier maintenance.</li>
+                        <li>Better collaboration between designers and developers.</li>
+                    </ul>
+
+
+                    <div class="info-box">
+
+                        <strong>DevLibrary Connection:</strong>
+
+                        Project DevLibrary juga menggunakan
+                        pendekatan design system melalui CSS
+                        variables, reusable cards, navigation,
+                        buttons, dan shared components.
+
+                    </div>
+
+                </section>
+
+
+                <!-- =========================
+                     09. REVIEW
+                ========================== -->
+
+                <section
+                    class="lesson-section reveal"
+                    id="review"
+                >
+
+                    <p class="eyebrow">
+                        LESSON 09 · CHAPTER REVIEW
+                    </p>
+
+                    <h2>Review: Improved Styling with CSS</h2>
+
+                    <p>
+                        Pada chapter ini kita telah mempelajari
+                        berbagai teknik untuk meningkatkan kualitas
+                        tampilan dan pengalaman pengguna website.
+                    </p>
+
+
+                    <h3>Chapter Summary</h3>
+
+                    <div class="lesson-table-wrap">
+
+                        <table class="lesson-table">
+
+                            <thead>
+                                <tr>
+                                    <th>Topic</th>
+                                    <th>Key Concepts</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+
+                                <tr>
+                                    <td>Introduction</td>
+                                    <td>
+                                        Visual hierarchy,
+                                        consistency, readability.
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td>Colors</td>
+                                    <td>
+                                        HEX, RGB, RGBA,
+                                        HSL, backgrounds, contrast.
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td>Typography</td>
+                                    <td>
+                                        Font family, size, weight,
+                                        line height, letter spacing.
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td>Cheat Sheet</td>
+                                    <td>
+                                        HTML tables, code formatting,
+                                        HTML entities.
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td>Links and Buttons</td>
+                                    <td>
+                                        Anchor elements, href,
+                                        button, hover, focus.
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td>Secondary Navigation</td>
+                                    <td>
+                                        Breadcrumbs, sidebar,
+                                        tabs, pagination.
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td>Wireframing</td>
+                                    <td>
+                                        Layout structure,
+                                        low-fidelity, high-fidelity.
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td>Design System</td>
+                                    <td>
+                                        Color palette, variables,
+                                        typography, reusable components.
+                                    </td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+
+                    <h3>Technical Vocabulary</h3>
+
+                    <div class="lesson-table-wrap">
+
+                        <table class="lesson-table">
+
+                            <thead>
+                                <tr>
+                                    <th>English Term</th>
+                                    <th>Indonesian Meaning</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+
+                                <tr>
+                                    <td>Visual Hierarchy</td>
+                                    <td>Hierarki visual.</td>
+                                </tr>
+
+                                <tr>
+                                    <td>Color Contrast</td>
+                                    <td>Perbedaan tingkat warna.</td>
+                                </tr>
+
+                                <tr>
+                                    <td>Readability</td>
+                                    <td>Kemudahan membaca.</td>
+                                </tr>
+
+                                <tr>
+                                    <td>Typography</td>
+                                    <td>Pengaturan tampilan tulisan.</td>
+                                </tr>
+
+                                <tr>
+                                    <td>Whitespace</td>
+                                    <td>Ruang kosong dalam desain.</td>
+                                </tr>
+
+                                <tr>
+                                    <td>Wireframe</td>
+                                    <td>Kerangka rancangan website.</td>
+                                </tr>
+
+                                <tr>
+                                    <td>Consistency</td>
+                                    <td>Konsistensi.</td>
+                                </tr>
+
+                                <tr>
+                                    <td>Reusable Component</td>
+                                    <td>Komponen yang dapat digunakan kembali.</td>
+                                </tr>
+
+                                <tr>
+                                    <td>Navigation</td>
+                                    <td>Navigasi.</td>
+                                </tr>
+
+                                <tr>
+                                    <td>Maintainability</td>
+                                    <td>Kemudahan pemeliharaan kode.</td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+
+                    <h3>Practice Questions</h3>
+
+                    <ol>
+
+                        <li>
+                            Apa perbedaan HEX, RGB, dan HSL?
+                        </li>
+
+                        <li>
+                            Mengapa line-height penting untuk readability?
+                        </li>
+
+                        <li>
+                            Apa perbedaan anchor element dan button?
+                        </li>
+
+                        <li>
+                            Apa fungsi pseudo-class :hover?
+                        </li>
+
+                        <li>
+                            Apa manfaat breadcrumb navigation?
+                        </li>
+
+                        <li>
+                            Apa perbedaan wireframe dan final design?
+                        </li>
+
+                        <li>
+                            Mengapa website membutuhkan design system?
+                        </li>
+
+                        <li>
+                            Apa keuntungan menggunakan CSS Variables?
+                        </li>
+
+                    </ol>
+
+
+                    <div class="info-box">
+
+                        <strong>Final Takeaway:</strong>
+
+                        CSS bukan hanya tentang membuat website
+                        terlihat menarik. CSS juga membantu
+                        membangun konsistensi, keterbacaan,
+                        usability, dan pengalaman pengguna
+                        yang lebih baik.
+
+                    </div>
+
+                </section>
+
+
+                <!-- =========================
+                     CHAPTER NAVIGATION
+                ========================== -->
+
+                <nav class="chapter-nav">
+
+                    <a href="Fundamentals_of_CSS.html">
+                        ← Previous Chapter
+                    </a>
+
+                    <a href="Making_a_Website_Responsive.html">
+                        Next Chapter →
+                    </a>
+
+                </nav>
+
+            </article>
+
+
+            <!-- =========================
+                 TABLE OF CONTENTS
+            ========================== -->
+
+            <aside class="lesson-aside">
+
+                <h3>ON THIS PAGE</h3>
+
+                <nav>
+
+                    <a href="#introduction">
+                        Introduction
+                    </a>
+
+                    <a href="#colors">
+                        CSS Colors
+                    </a>
+
+                    <a href="#typography">
+                        Typography
+                    </a>
+
+                    <a href="#cheat-sheet">
+                        Build Your Own Cheat Sheet
+                    </a>
+
+                    <a href="#links-buttons">
+                        Links and Buttons
+                    </a>
+
+                    <a href="#secondary-navigation">
+                        Secondary Navigation
+                    </a>
+
+                    <a href="#wireframing">
+                        Wireframing
+                    </a>
+
+                    <a href="#design-system">
+                        Website Design System
+                    </a>
+
+                    <a href="#review">
+                        Chapter Review
+                    </a>
+
+                </nav>
+
+            </aside>
+
+        </div>
+
+    </main>
+
+
+    <!-- =========================
+         FOOTER
+    ========================== -->
+
+    <footer class="site-footer">
+
+        <div class="section-shell footer-inner">
+
+            <a class="brand" href="../index.html">
+
+                <span class="brand-mark">D</span>
+
+                <span>
+                    Dev<span class="brand-accent">Library</span>
+                    <small>KEEP LEARNING. KEEP BUILDING.</small>
+                </span>
+
+            </a>
+
+            <p>
+                A living document of a developer's learning journey.
+            </p>
+
+            <a class="back-top" href="#top">
+                Back to top ↑
+            </a>
+
+        </div>
+
+
+        <div class="section-shell footer-bottom">
+
             <span>
-                Dev<span class="brand-accent">Library</span>
-                <small>KEEP LEARNING. KEEP BUILDING.</small>
+                Built with HTML, CSS &amp; JavaScript
             </span>
-        </a>
 
-        <p>A living document of a developer's learning journey.</p>
-        <a class="back-top" href="#top">Back to top ↑</a>
-    </div>
+            <span>
+                Personal learning project · 2026
+            </span>
 
-    <div class="section-shell footer-bottom">
-        <span>Built with HTML, CSS &amp; JavaScript</span>
-        <span>Personal learning project · 2026</span>
-    </div>
-</footer></body></html>
+        </div>
+
+    </footer>
+
+</body>
+</html>
